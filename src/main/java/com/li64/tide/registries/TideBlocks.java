@@ -61,7 +61,7 @@ public class TideBlocks {
 
     public static Block register(String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties properties) {
         ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, Tide.resource(name));
-        Block block = factory.apply(properties);
+        Block block = factory.apply(properties.setId(key));
         BLOCKS.put(key, block);
         return Tide.PLATFORM.register(BuiltInRegistries.BLOCK, key, block);
     }

@@ -2,7 +2,8 @@
 	"format_version": "1.21.6",
 	"credit": "Made with Blockbench",
 	"textures": {
-		"1": "tide:item/duck_fishing_bobber"
+		"1": "tide:item/duck_fishing_bobber",
+		"particle": "tide:item/duck_fishing_bobber"
 	},
 	"elements": [
 		{

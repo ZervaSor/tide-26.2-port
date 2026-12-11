@@ -1,3 +1,8 @@
 build/
 .gradle/
 run/
+build-log.txt
+errors.txt
+gametest-log.txt
+client-log.txt
+clientgt-log.txt

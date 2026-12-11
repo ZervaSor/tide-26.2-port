@@ -7,13 +7,11 @@
    },
    "compatibilityLevel": "JAVA_21",
    "client": [
-      "EntityRenderDispatcherMixin",
-      "GuiRenderMixin"
+      "EntityRenderDispatcherMixin"
    ],
    "mixins": [
       "AbstractFishMixin",
       "BeehiveBlockMixin",
-      "CatMixin",
       "HookPredicateMixin",
       "InventoryMixin",
       "ItemMixin",

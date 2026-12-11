@@ -16,6 +16,8 @@ import com.li64.tide.registries.*;
 import com.li64.tide.registries.particles.MagicChain;
 import com.li64.tide.registries.particles.VoidRipple;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import com.li64.tide.client.gui.TideGuiOverlays;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
@@ -38,6 +40,7 @@ public class FabricClientEntrypoint implements ClientModInitializer {
 
         MenuScreens.register(TideMenuTypes.ANGLING_TABLE, AnglingTableScreen::new);
         TidePipelines.init();
+        HudElementRegistry.addLast(Tide.resource("overlays"), (graphics, deltaTracker) -> TideGuiOverlays.render(graphics));
 
         ParticleProviderRegistry.getInstance().register(TideParticleTypes.VOID_RIPPLE_LARGE, VoidRipple.LargeProvider::new);
         ParticleProviderRegistry.getInstance().register(TideParticleTypes.VOID_RIPPLE_SMALL, VoidRipple.SmallProvider::new);

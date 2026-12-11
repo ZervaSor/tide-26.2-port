@@ -10,8 +10,36 @@ repositories {
 	maven { url = 'https://maven.terraformersmc.com/releases/' }
 }
 
+sourceSets {
+	gametest {
+		compileClasspath += main.compileClasspath + main.output
+		runtimeClasspath += main.runtimeClasspath + main.output
+	}
+}
+
 loom {
 	accessWidenerPath = file('src/main/resources/tide.accesswidener')
+	mods {
+		tide { sourceSet sourceSets.main }
+		"tide-test" { sourceSet sourceSets.gametest }
+	}
+	runs {
+		// Opens a client, builds a test world and takes screenshots (src/gametest), then exits.
+		clientGametest {
+			client()
+			name "Client Game Test"
+			vmArg "-Dfabric.client.gametest"
+			runDir "build/clientgametest"
+			source sourceSets.gametest
+		}
+		// Headless server that loads all data, runs (zero) game tests and exits: a quick data-pack check.
+		gametest {
+			server()
+			name "Game Test"
+			vmArg "-Dfabric-api.gametest"
+			runDir "build/gametest"
+		}
+	}
 }
 
 sourceSets.main.resources.srcDir 'src/generated/resources'

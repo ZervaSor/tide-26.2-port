@@ -7,8 +7,7 @@
   "description": "Expands the fishing system and adds 100+ new fish. Unofficial Fabric 26.2 port of Tide 2 by Lightning64.",
   "contact": {
     "homepage": "https://www.curseforge.com/minecraft/mc-mods/tide",
-    "sources": "https://github.com/Lightning-64/Tide-2",
-    "issues": "https://github.com/Lightning-64/Tide-2/issues"
+    "sources": "https://github.com/Lightning-64/Tide-2"
   },
   "authors": ["Lightning64"],
   "license": "MPL-2.0",

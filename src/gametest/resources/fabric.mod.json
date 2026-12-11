@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "tide-test",
+  "version": "1.0.0",
+  "name": "Tide port smoke tests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-client-gametest": ["com.li64.tide.test.TideClientTest"]
+  },
+  "depends": { "tide": "*" }
+}
