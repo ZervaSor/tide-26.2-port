@@ -4,17 +4,19 @@ import com.li64.tide.Tide;
 import com.li64.tide.registries.entities.models.FishModel;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Mob;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public class FishRenderer<M extends FishModel> extends MobRenderer<Mob, FishModel> {
+public class FishRenderer<M extends FishModel> extends MobRenderer<Mob, FishRenderState, FishModel> {
     private final Identifier texLocation;
     private final double xTiltScale;
     private final float swimAnimSpeed;
@@ -35,33 +37,37 @@ public class FishRenderer<M extends FishModel> extends MobRenderer<Mob, FishMode
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(@NotNull Mob entity) {
+    public @NotNull Identifier getTextureLocation(@NotNull FishRenderState state) {
         return this.getTextureLocation();
     }
 
     @Override
-    //? if >=1.21 {
-    protected void setupRotations(Mob fish, PoseStack poseStack, float bob, float yBodyRot, float partialTick, float scale) {
-        super.setupRotations(fish, poseStack, bob, yBodyRot, partialTick, scale);
-    //?} else {
-    /*protected void setupRotations(Mob fish, PoseStack poseStack, float bob, float yBodyRot, float partialTick) {
-        super.setupRotations(fish, poseStack, bob, yBodyRot, partialTick);
-    *///?}
-        float f = swimAnimScale * 4.3f * Mth.sin(swimAnimSpeed * (fish.tickCount + partialTick));
+    public @NotNull FishRenderState createRenderState() {
+        return new FishRenderState();
+    }
+
+    @Override
+    public void extractRenderState(@NotNull Mob fish, @NotNull FishRenderState state, float partialTick) {
+        super.extractRenderState(fish, state, partialTick);
+        state.inFluid = fish.isInWater() || fish.isInLava();
+        state.isDisplay = state.ageInTicks == 0;
+        if (state.inFluid || !flipInAir()) {
+            float tilt = Mth.clamp((float) (fish.getDeltaMovement().y() * 1.5 * xTiltScale), -Mth.HALF_PI, Mth.HALF_PI);
+            fish.setXRot(tilt);
+            state.tiltXRot = Mth.lerp(partialTick, fish.xRotO, fish.getXRot());
+        }
+    }
+
+    @Override
+    protected void setupRotations(@NotNull FishRenderState state, @NotNull PoseStack poseStack, float bodyRot, float entityScale) {
+        super.setupRotations(state, poseStack, bodyRot, entityScale);
+        float f = swimAnimScale * 4.3f * Mth.sin(swimAnimSpeed * state.ageInTicks);
         poseStack.mulPose(Axis.YP.rotationDegrees(f));
-        if (!(fish.isInWater() || fish.isInLava()) && flipInAir()) {
+        if (!state.inFluid && flipInAir()) {
             poseStack.translate(0.1f, 0.1f, -0.1f);
             poseStack.mulPose(Axis.ZP.rotationDegrees(90f));
         }
-        else {
-            // temp workaround for a bug with alex's caves
-            float tilt = Mth.clamp((float) (fish.getDeltaMovement().y() * 1.5 * xTiltScale), -Mth.HALF_PI, Mth.HALF_PI);
-            if (Tide.PLATFORM.isModLoaded("alexscaves")) poseStack.mulPose(Axis.XP.rotation(tilt));
-            else {
-                fish.setXRot(tilt);
-                poseStack.mulPose(Axis.XP.rotation(Mth.lerp(partialTick, fish.xRotO, fish.getXRot())));
-            }
-        }
+        else poseStack.mulPose(Axis.XP.rotation(state.tiltXRot));
     }
 
     private boolean flipInAir() {
@@ -69,10 +75,14 @@ public class FishRenderer<M extends FishModel> extends MobRenderer<Mob, FishMode
     }
 
     @Override
-    protected @Nullable RenderType getRenderType(@NotNull Mob fish, boolean isVisible, boolean renderTranslucent, boolean appearsGlowing) {
-        Identifier texture = this.getTextureLocation(fish);
-        if (this.renderTranslucent) return RenderType.entityTranslucent(texture);
-        return super.getRenderType(fish, isVisible, renderTranslucent, appearsGlowing);
+    protected int getModelTint(@NotNull FishRenderState state) {
+        return model.tint();
+    }
+
+    @Override
+    protected @Nullable RenderType getRenderType(@NotNull FishRenderState state, boolean isBodyVisible, boolean forceTransparent, boolean appearGlowing) {
+        if (this.renderTranslucent && isBodyVisible) return RenderTypes.entityTranslucent(this.getTextureLocation(state));
+        return super.getRenderType(state, isBodyVisible, forceTransparent, appearGlowing);
     }
 
     @Override

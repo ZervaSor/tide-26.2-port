@@ -1,48 +1,25 @@
 package com.li64.tide.mixin;
 
+
+//? if !forge {
+//?}
+
 import com.li64.tide.data.FreezableMob;
-import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
-//? if !forge {
-import org.spongepowered.asm.mixin.injection.ModifyArgs;
-import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
-//?}
-
-@Mixin(EntityRenderDispatcher.class)
+/** Frozen mobs (Enchanted Pocket Watch) are drawn without tick interpolation so they stay perfectly still. */
+@Mixin(EntityRenderer.class)
 public class EntityRenderDispatcherMixin {
-    //? if !forge {
-    @ModifyArgs(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/entity/EntityRenderer;render(Lnet/minecraft/world/entity/Entity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V"))
-    private void modifyArgs(Args args) {
-        if (args.get(0) instanceof FreezableMob freezable && freezable.tide$isFrozen()) {
-            if (args.get(0) instanceof Mob mob && mob.isDeadOrDying()) return;
-            args.set(2, 0f);
-        }
+    @ModifyVariable(method = "createRenderState(Lnet/minecraft/world/entity/Entity;F)Lnet/minecraft/client/renderer/entity/state/EntityRenderState;",
+            at = @At("HEAD"), argsOnly = true)
+    private float tide$freezePartialTick(float partialTicks, Entity entity) {
+        if (entity instanceof FreezableMob freezable && freezable.tide$isFrozen()
+                && !(entity instanceof Mob mob && mob.isDeadOrDying())) return 0f;
+        return partialTicks;
     }
-    //?} else {
-    /*@Redirect(
-            method = "render",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lnet/minecraft/client/renderer/entity/EntityRenderer;render" +
-                            "(Lnet/minecraft/world/entity/Entity;FF" +
-                            "Lcom/mojang/blaze3d/vertex/PoseStack;" +
-                            "Lnet/minecraft/client/renderer/MultiBufferSource;I)V"
-            )
-    )
-    private <T extends Entity> void redirectRender(EntityRenderer<T> renderer, T entity, float entityYaw, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight) {
-        float newPartialTick = partialTick;
-        if (entity instanceof FreezableMob freezable && freezable.tide$isFrozen()) {
-            if (!(entity instanceof Mob mob && mob.isDeadOrDying())) newPartialTick = 0.0F;
-        }
-        renderer.render(entity, entityYaw, newPartialTick, poseStack, bufferSource, packedLight);
-    }
-    *///?}
 }

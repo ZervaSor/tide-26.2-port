@@ -488,7 +488,7 @@ public class TideFishingHook extends Projectile {
                                 Tide.NETWORK.sendToPlayer(new EchoRodHookedMsg(hookedItems.get(0)), serverPlayer);
                         }
                         else if (catchType == CatchType.CRATE && crateData != null) {
-                            Item crate = crateData.blockProvider().getState(random, pos).getBlock().asItem();
+                            Item crate = crateData.blockProvider().getState((ServerLevel) level(), random, pos).getBlock().asItem();
                             Tide.NETWORK.sendToPlayer(new EchoRodHookedMsg(new ItemStack(crate)), serverPlayer);
                         }
                     }
@@ -683,7 +683,7 @@ public class TideFishingHook extends Projectile {
 
                 case CRATE:
 
-                    BlockState lootCrate = crateData.blockProvider().getState(random, blockPosition());
+                    BlockState lootCrate = crateData.blockProvider().getState((ServerLevel) level(), random, blockPosition());
 
                     LootParams.Builder lootParamsBuilder = new LootParams.Builder((ServerLevel) this.level())
                             .withParameter(LootContextParams.ORIGIN, this.position())

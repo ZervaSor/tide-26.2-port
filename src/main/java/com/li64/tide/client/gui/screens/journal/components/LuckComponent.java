@@ -22,7 +22,7 @@ public class LuckComponent extends ProfileComponent {
     @Override
     public void render(@NotNull GuiGraphicsExtractor graphics, Font font, int x, int y, int mouseX, int mouseY, float partialTick) {
         int center = x + AREA_WIDTH / 2;
-        graphics.drawString(font, text, center - font.width(text) / 2, y, TEXT_COLOR, false);
+        graphics.text(font, text, center - font.width(text) / 2, y, TEXT_COLOR, false);
     }
 
     @Override

@@ -31,7 +31,7 @@ public class EnchantedPocketWatchItem extends PocketWatchItem {
     @Override
     public @NotNull InteractionResult interactLivingEntity(ItemStack stack, Player player, LivingEntity target, InteractionHand hand) {
         if (!(target instanceof Mob mob) || !(target instanceof FreezableMob freezable)
-                || player.getCooldowns().isOnCooldown(stack) || target.getType().is(TideTags.Entities.IGNORES_POCKET_WATCH)
+                || player.getCooldowns().isOnCooldown(stack) || target.is(TideTags.Entities.IGNORES_POCKET_WATCH)
                 || Tide.SERVER_CONFIG.items.pocketWatchBlacklist.contains(BuiltInRegistries.ENTITY_TYPE.getKey(target.getType()).toString())) {
             return super.interactLivingEntity(stack, player, target, hand);
         }

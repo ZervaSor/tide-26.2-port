@@ -1,31 +1,23 @@
 package com.li64.tide.registries.entities.models;
 
 import com.li64.tide.Tide;
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.Mob;
+import com.li64.tide.registries.entities.renderers.FishRenderState;
 
 /*if >=1.21*/import net.minecraft.util.ARGB;
 
 import java.util.ArrayList;
 import java.util.function.BiConsumer;
 
-public abstract class FishModel extends EntityModel<Mob> {
+public abstract class FishModel extends EntityModel<FishRenderState> {
     private final ArrayList<SwimAnimConfig> swimConfigs = new ArrayList<>();
 
-    private final ModelPart root;
-
     protected FishModel(EntityRendererProvider.Context context, ModelLayerLocation modelLocation) {
-        this.root = context.bakeLayer(modelLocation);
-    }
-
-    protected ModelPart root() {
-        return this.root;
+        super(context.bakeLayer(modelLocation));
     }
 
     protected void addSwimAnimation(String path, float speed, float magnitude) {
@@ -60,9 +52,10 @@ public abstract class FishModel extends EntityModel<Mob> {
     }
 
     @Override
-    public void setupAnim(Mob fish, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-        float multiplier = (fish.isInWater() || fish.isInLava()) ? 1.0F : 1.5F;
-        this.swimConfigs.forEach(config -> config.animate(ageInTicks, multiplier, ageInTicks == 0));
+    public void setupAnim(FishRenderState state) {
+        super.setupAnim(state);
+        float multiplier = state.inFluid ? 1.0F : 1.5F;
+        this.swimConfigs.forEach(config -> config.animate(state.ageInTicks, multiplier, state.isDisplay));
     }
 
     public double xTiltScale() {
@@ -97,20 +90,6 @@ public abstract class FishModel extends EntityModel<Mob> {
         return true;
     }
 
-    //? if >=1.21 {
-    @Override
-    public void renderToBuffer(PoseStack poseStack, VertexConsumer buffer, int packedLight, int packedOverlay, int color) {
-        this.root().render(poseStack, buffer, packedLight, packedOverlay, ARGB.ARGB32.multiply(color, this.tint()));
-    }
-    //?} else {
-    /*@Override
-    public void renderToBuffer(PoseStack poseStack, VertexConsumer buffer, int packedLight, int packedOverlay, float r, float g, float b, float a) {
-        if (this.tint() != -1) this.root().render(poseStack, buffer, packedLight, packedOverlay,
-                r * (ARGB.ARGB32.red(this.tint()) / 255f), g * (ARGB.ARGB32.green(this.tint()) / 255f),
-                b * (ARGB.ARGB32.blue(this.tint()) / 255f), a * (ARGB.ARGB32.alpha(this.tint()) / 255f));
-        else this.root().render(poseStack, buffer, packedLight, packedOverlay, r, g, b, a);
-    }
-    *///?}
 
     private record SwimAnimConfig(ModelPart modelPart, float speed, float magnitude, float offset, float origin, SwimAxis axis) {
         public void animate(float clock, float multiplier, boolean isDisplay) {

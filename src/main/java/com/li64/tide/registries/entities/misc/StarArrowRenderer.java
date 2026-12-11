@@ -1,24 +1,22 @@
 package com.li64.tide.registries.entities.misc;
 
-import com.li64.tide.Tide;
 import com.li64.tide.registries.entities.misc.fishing.StarArrowModel;
+import com.li64.tide.Tide;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import net.minecraft.client.renderer.LightTexture;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
+import net.minecraft.util.LightCoordsUtil;
 import org.jetbrains.annotations.NotNull;
 
-/*? if >=1.21*/import net.minecraft.util.ARGB;
-
-public class StarArrowRenderer extends EntityRenderer<StarArrow> {
+public class StarArrowRenderer extends EntityRenderer<StarArrow, StarArrowRenderer.State> {
     public static final Identifier STAR_ARROW_LOCATION = Tide.resource("textures/entity/projectiles/star_arrow.png");
 
     private final StarArrowModel model;
@@ -28,27 +26,39 @@ public class StarArrowRenderer extends EntityRenderer<StarArrow> {
         this.model = new StarArrowModel(context.bakeLayer(StarArrowModel.MODEL_LOCATION));
     }
 
-    public @NotNull Identifier getTextureLocation(StarArrow arrow) {
-        return STAR_ARROW_LOCATION;
+    public static class State extends EntityRenderState {
+        public float yRot;
+        public float xRot;
     }
 
     @Override
-    protected int getBlockLightLevel(StarArrow entity, BlockPos pos) {
+    public @NotNull State createRenderState() {
+        return new State();
+    }
+
+    @Override
+    public void extractRenderState(@NotNull StarArrow entity, @NotNull State state, float partialTick) {
+        super.extractRenderState(entity, state, partialTick);
+        state.yRot = entity.getYRot(partialTick);
+        state.xRot = entity.getXRot(partialTick);
+    }
+
+    @Override
+    protected int getBlockLightLevel(@NotNull StarArrow entity, @NotNull BlockPos pos) {
         return 15;
     }
 
     @Override
-    public void render(StarArrow entity, float entityYaw, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight) {
-        super.render(entity, entityYaw, partialTick, poseStack, bufferSource, packedLight);
+    public void submit(@NotNull State state, @NotNull PoseStack poseStack, @NotNull SubmitNodeCollector collector, @NotNull CameraRenderState camera) {
+        super.submit(state, poseStack, collector, camera);
         poseStack.pushPose();
         poseStack.translate(0, 0.25, 0);
-        poseStack.mulPose(Axis.YP.rotationDegrees(Mth.lerp(partialTick, entity.yRotO, entity.getYRot()) - 90f));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(Mth.lerp(partialTick, entity.xRotO, entity.getXRot())));
+        poseStack.mulPose(Axis.YP.rotationDegrees(state.yRot - 90f));
+        poseStack.mulPose(Axis.ZP.rotationDegrees(state.xRot));
         poseStack.scale(1, -1, 1);
         poseStack.translate(0, -1.28, 0);
-        VertexConsumer buffer = bufferSource.getBuffer(RenderType.entityCutoutNoCull(getTextureLocation(entity)));
-        /*? if >=1.21 {*/model.renderToBuffer(poseStack, buffer, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, ARGB.ARGB32.color(255, 255, 255, 255));
-        /*?} else*//*model.renderToBuffer(poseStack, buffer, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 1f, 1f, 1f, 1f);*/
+        collector.submitModelPart(model.root, poseStack, RenderTypes.entityCutout(STAR_ARROW_LOCATION),
+                LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, null);
         poseStack.popPose();
     }
 }

@@ -1,5 +1,6 @@
 package com.li64.tide.client.gui.overlays;
 
+import net.minecraft.client.renderer.RenderPipelines;
 import com.li64.tide.registries.entities.misc.fishing.HookAccessor;
 import com.li64.tide.util.TideUtils;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -35,15 +36,11 @@ public class SonarOverlay {
         int y = graphics.guiHeight() / 2 + 12;
         float alpha = fadeout / MAX_FADEOUT;
 
-        RenderSystem.enableBlend();
-        graphics.setColor(1f, 1f, 1f, alpha);
 
-        /*? if >=1.21 {*/graphics.blitSprite(SLOT_BACKGROUND_SPRITE, x - 4, y - 4, 24, 24);
-        /*?} else*//*graphics.blit(SLOT_BACKGROUND_SPRITE, x - 4, y - 4, 0, 0, 24, 24, 24, 24);*/
-        graphics.renderItem(stack, x, y);
+        /*? if >=1.21 {*/graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_BACKGROUND_SPRITE, x - 4, y - 4, 24, 24, net.minecraft.util.ARGB.colorFromFloat(alpha, 1f, 1f, 1f));
+        /*?} else*//*graphics.blit(RenderPipelines.GUI_TEXTURED, SLOT_BACKGROUND_SPRITE, x - 4, y - 4, 0, 0, 24, 24, 24, 24, net.minecraft.util.ARGB.colorFromFloat(alpha, 1f, 1f, 1f));*/
+        graphics.item(stack, x, y);
 
-        RenderSystem.disableBlend();
-        graphics.setColor(1f, 1f, 1f, 1f);
     }
 
     public static void show(ItemStack stack) {

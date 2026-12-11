@@ -2,18 +2,15 @@ package com.li64.tide.registries.entities.misc.fishing;
 
 import com.li64.tide.Tide;
 import com.li64.tide.registries.entities.misc.StarArrow;
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 
-public class StarArrowModel extends EntityModel<StarArrow> {
+public class StarArrowModel {
     public static final ModelLayerLocation MODEL_LOCATION = new ModelLayerLocation(Tide.resource("star_arrow"), "main");
 
-    private final ModelPart root;
+    public final ModelPart root;
 
     public StarArrowModel(ModelPart root) {
         this.root = root;
@@ -28,19 +25,4 @@ public class StarArrowModel extends EntityModel<StarArrow> {
 
         return LayerDefinition.create(mesh, 32, 32);
     }
-
-    @Override
-    public void setupAnim(StarArrow entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {}
-
-    //? if >=1.21 {
-    @Override
-    public void renderToBuffer(PoseStack poseStack, VertexConsumer buffer, int packedLight, int packedOverlay, int color) {
-        this.root.render(poseStack, buffer, packedLight, packedOverlay, color);
-    }
-    //?} else {
-    /*@Override
-    public void renderToBuffer(PoseStack poseStack, VertexConsumer buffer, int packedLight, int packedOverlay, float r, float g, float b, float a) {
-        this.root.render(poseStack, buffer, packedLight, packedOverlay, r, g, b, a);
-    }
-    *///?}
 }

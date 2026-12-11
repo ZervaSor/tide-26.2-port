@@ -1,5 +1,6 @@
 package com.li64.tide.client.gui.screens.journal.components;
 
+import net.minecraft.client.renderer.RenderPipelines;
 import com.li64.tide.client.gui.screens.journal.ProfileComponent;
 import com.li64.tide.util.TideUtils;
 import net.minecraft.client.gui.Font;
@@ -16,9 +17,9 @@ public class HorizontalLineComponent extends ProfileComponent {
     @Override
     public void render(@NotNull GuiGraphicsExtractor graphics, Font font, int x, int y, int mouseX, int mouseY, float partialTick) {
         //? if >=1.21 {
-        graphics.blitSprite(top ? ProfileComponent.LINE_TOP : ProfileComponent.LINE_BOTTOM, x, y + 4, ProfileComponent.AREA_WIDTH, 2);
+        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, top ? ProfileComponent.LINE_TOP : ProfileComponent.LINE_BOTTOM, x, y + 4, ProfileComponent.AREA_WIDTH, 2);
         //?} else {
-/*//        graphics.blit(top ? ProfileComponent.LINE_TOP : ProfileComponent.LINE_BOTTOM, x, y + 4, 0, 0,
+/*//        graphics.blit(RenderPipelines.GUI_TEXTURED, top ? ProfileComponent.LINE_TOP : ProfileComponent.LINE_BOTTOM, x, y + 4, 0, 0,
 //                ProfileComponent.AREA_WIDTH, 2, 71, 2);
         TideUtils.blitNineSliced(graphics, top ? ProfileComponent.LINE_TOP : ProfileComponent.LINE_BOTTOM,
                 x, y + 4, ProfileComponent.AREA_WIDTH, 2, 3, 0,

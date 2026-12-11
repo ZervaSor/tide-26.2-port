@@ -24,7 +24,7 @@ public class AnglingTableMenu extends ItemCombinerMenu {
     }
 
     public AnglingTableMenu(int menuId, Inventory inventory, ContainerLevelAccess level) {
-        super(TideMenuTypes.ANGLING_TABLE, menuId, inventory, level);
+        super(TideMenuTypes.ANGLING_TABLE, menuId, inventory, level, createSlotDefinitions());
         this.level = inventory.player.level();
     }
 
@@ -38,7 +38,7 @@ public class AnglingTableMenu extends ItemCombinerMenu {
         level.playLocalSound(player.blockPosition(), SoundEvents.FISHING_BOBBER_RETRIEVE, SoundSource.BLOCKS, 1.5F, this.level.getRandom().nextFloat() * 0.1F + 0.9F, false);
         this.access.execute((level, pos) -> level.levelEvent(1044, pos, 0));
 
-        stack.onCraftedBy(player.level(), player, stack.getCount());
+        stack.onCraftedBy(player, stack.getCount());
         inputSlots.clearContent();
     }
 
@@ -105,8 +105,7 @@ public class AnglingTableMenu extends ItemCombinerMenu {
         return newRod;
     }
 
-    @Override
-    protected @NotNull ItemCombinerMenuSlotDefinition createInputSlotDefinitions() {
+    private static ItemCombinerMenuSlotDefinition createSlotDefinitions() {
         return ItemCombinerMenuSlotDefinition.create()
             .withSlot(0, 26, 11,
                     stack -> stack.is(TideTags.Items.FISHING_RODS))

@@ -9,7 +9,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 public class TideGuiOverlays {
     public static void render(GuiGraphicsExtractor graphics) {
-        /*? if >=1.21 {*/float dt = Minecraft.getInstance().getTimer().getRealtimeDeltaTicks();
+        /*? if >=1.21 {*/float dt = Minecraft.getInstance().getDeltaTracker().getRealtimeDeltaTicks();
         /*?} else*//*float dt = Minecraft.getInstance().getDeltaFrameTime();*/
         CatchMinigameOverlay.render(graphics, dt);
         CastBarOverlay.render(graphics, dt);
