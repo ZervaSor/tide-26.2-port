@@ -8,6 +8,8 @@ import com.li64.tide.registries.blocks.FishDisplayBlock;
 import com.li64.tide.registries.blocks.FishDisplayShape;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -86,15 +88,18 @@ public class FishDisplayBlockEntity extends BlockEntity {
         this.level.setBlock(getBlockPos(), getBlockState().setValue(FishDisplayBlock.SHAPE, shape), 1);
     }
 
-    //? if >=1.21 {
     @Override
-    protected void saveAdditional(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider registries) {
-        if (this.fish != null) tag.put("fish", this.fish.save(registries));
+    protected void saveAdditional(@NotNull ValueOutput output) {
+        if (this.fish != null && !this.fish.isEmpty()) output.store("fish", ItemStack.CODEC, this.fish);
     }
 
     @Override
-    protected void loadAdditional(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider registries) {
-        if (tag.contains("fish")) ItemStack.parse(registries, tag.get("fish")).ifPresent(this::setDisplayStack);
+    protected void loadAdditional(@NotNull ValueInput input) {
+        var stack = input.read("fish", ItemStack.CODEC);
+        if (stack.isPresent()) {
+            this.fish = null;
+            this.setDisplayStack(stack.get());
+        }
         else {
             this.fish = null;
             this.displayData = null;
@@ -106,37 +111,18 @@ public class FishDisplayBlockEntity extends BlockEntity {
 
     @Override
     public @NotNull CompoundTag getUpdateTag(HolderLookup.@NotNull Provider registries) {
-        CompoundTag tag = new CompoundTag();
-        saveAdditional(tag, registries);
-        return tag;
+        return this.saveCustomOnly(registries);
     }
-
-    //?} else {
-
-    /*@Override
-    protected void saveAdditional(@NotNull CompoundTag tag) {
-        if (this.fish != null) tag.put("fish", this.fish.save(new CompoundTag()));
-    }
-
-    @Override
-    public void load(@NotNull CompoundTag tag) {
-        if (tag.contains("fish")) {
-            ItemStack stack = ItemStack.of(tag.getCompound("fish"));
-            if (!stack.isEmpty()) this.setDisplayStack(stack);
-        }
-    }
-
-    @Override
-    public @NotNull CompoundTag getUpdateTag() {
-        CompoundTag tag = new CompoundTag();
-        saveAdditional(tag);
-        return tag;
-    }
-    *///?}
 
     @Override
     public Packet<ClientGamePacketListener> getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override
+    public void preRemoveSideEffects(@NotNull BlockPos pos, @NotNull BlockState state) {
+        if (this.level != null && !this.isEmpty())
+            net.minecraft.world.level.block.Block.popResource(this.level, pos, this.getDisplayStack());
     }
 
     protected void markUpdated() {

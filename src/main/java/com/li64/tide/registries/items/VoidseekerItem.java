@@ -12,7 +12,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
-/*? if >=1.21 {*/import net.minecraft.world.level.portal.DimensionTransition;
+/*? if >=1.21 {*/import net.minecraft.world.level.portal.TeleportTransition;
 /*?} else*//*import net.minecraft.world.entity.player.Player;*/
 
 import java.util.Optional;
@@ -27,23 +27,12 @@ public class VoidseekerItem extends AbstractTooltipItem {
         ItemStack result = super.finishUsingItem(stack, level, entity);
         if (!(entity instanceof ServerPlayer player)) return result;
 
-        player.getCooldowns().addCooldown(this, 20);
+        player.getCooldowns().addCooldown(stack, 20);
         player.resetFallDistance(); // secret tech?!?
-        ResourceKey<Level> dimension = player.getRespawnDimension();
 
-        if (player.getServer() != null && player.getRespawnPosition() != null) {
-            ServerLevel respawnLevel = player.getServer().getLevel(dimension);
-            if (respawnLevel == null) return result;
-
-            //? if >=1.21 {
-            Optional<Vec3> respawnPos = Optional.of(player.findRespawnPositionAndUseSpawnBlock(true, DimensionTransition.DO_NOTHING).pos());
-            //?} else {
-            /*Optional<Vec3> respawnPos = Player.findRespawnPositionAndUseSpawnBlock(
-                    respawnLevel, player.getRespawnPosition(), player.getRespawnAngle(),
-                    false, true);
-            *///?}
-            respawnPos.ifPresent(pos -> player.teleportTo(respawnLevel,
-                    pos.x(), pos.y(), pos.z(), player.getRespawnAngle(), 0f));
+        if (player.getRespawnConfig() != null) {
+            TeleportTransition transition = player.findRespawnPositionAndUseSpawnBlock(true, TeleportTransition.DO_NOTHING);
+            if (!transition.missingRespawnBlock()) player.teleport(transition);
         }
         return result;
     }

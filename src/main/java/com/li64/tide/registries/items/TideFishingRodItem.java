@@ -28,7 +28,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.SlotAccess;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -59,24 +59,13 @@ public class TideFishingRodItem extends FishingRodItem {
 
     public TideFishingRodItem(int baitSlots, double baseDurability, Properties properties) {
         super(properties
+                .repairable(Items.STRING)
                 .durability((int) (baseDurability * (Tide.SERVER_CONFIG == null ? 1.0 : Tide.SERVER_CONFIG.general.rodDurabilityMultiplier)))
                 /*? if >=1.21*/.component(TideDataComponents.BAIT_CONTENTS, new BaitContents())
         );
         this.baitSlots = baitSlots;
     }
 
-    //? if >=1.21 {
-    @Override
-    public void verifyComponentsAfterLoad(ItemStack stack) {
-        super.verifyComponentsAfterLoad(stack);
-        BaitContents contents = TideItemData.BAIT_CONTENTS.get(stack);
-        if (contents != null && contents.size() > this.baitSlots) {
-            ArrayList<ItemStack> fitted = new ArrayList<>();
-            for (int i = 0; i < this.baitSlots; i++) fitted.add(contents.get(i));
-            TideItemData.BAIT_CONTENTS.set(stack, new BaitContents(List.copyOf(fitted)));
-        }
-    }
-    //?}
 
     public static List<Component> getDescriptionLines(ItemStack stack) {
         ArrayList<Component> builder = new ArrayList<>();
@@ -123,7 +112,7 @@ public class TideFishingRodItem extends FishingRodItem {
     //? if >=1.21 {
     @Override
     public @NotNull Optional<TooltipComponent> getTooltipImage(ItemStack stack) {
-        return !stack.has(DataComponents.HIDE_TOOLTIP) && !stack.has(DataComponents.HIDE_ADDITIONAL_TOOLTIP)
+        return stack.getOrDefault(DataComponents.TOOLTIP_DISPLAY, net.minecraft.world.item.component.TooltipDisplay.DEFAULT).shows(TideDataComponents.BAIT_CONTENTS)
                 ? Optional.ofNullable(TideItemData.BAIT_CONTENTS.get(stack))
                         .map(contents -> new FishingRodTooltip(this.baitSlots, contents))
                 : Optional.empty();
@@ -191,7 +180,7 @@ public class TideFishingRodItem extends FishingRodItem {
         return CustomRodManager.getHook(stack).is(TideItems.VOID_HOOK);
     }
 
-    public @NotNull InteractionResultHolder<ItemStack> use(@NotNull Level level, @NotNull Player player, @NotNull InteractionHand hand) {
+    public @NotNull InteractionResult use(@NotNull Level level, @NotNull Player player, @NotNull InteractionHand hand) {
         if (isHookActive(player)) {
             TideFishingHook hook = getHook(player);
 
@@ -237,7 +226,7 @@ public class TideFishingRodItem extends FishingRodItem {
                 }
                 else {
                     if (!level.isClientSide() && FishCatchMinigame.delayActive((ServerPlayer) player))
-                        return InteractionResultHolder.consume(player.getItemInHand(hand));
+                        return InteractionResult.CONSUME;
                     retrieveHook(player.getItemInHand(hand), player, level);
                 }
             }
@@ -251,23 +240,23 @@ public class TideFishingRodItem extends FishingRodItem {
                     CatchMinigameOverlay.interact();
                 }
             }
-            return InteractionResultHolder.success(player.getItemInHand(hand));
+            return InteractionResult.SUCCESS;
         }
         else {
             if (!level.isClientSide() && FishCatchMinigame.delayActive((ServerPlayer) player))
-                return InteractionResultHolder.consume(player.getItemInHand(hand));
+                return InteractionResult.CONSUME;
 
             if (Tide.SERVER_CONFIG.general.holdToCast) {
                 // Charge the cast if the hook isn't active
                 level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.FISHING_BOBBER_RETRIEVE,
                         SoundSource.NEUTRAL, 1.5F, 0.3F / (level.getRandom().nextFloat() * 0.4F + 0.7F));
                 player.startUsingItem(hand);
-                return InteractionResultHolder.consume(player.getItemInHand(hand));
+                return InteractionResult.CONSUME;
             }
             else {
                 // Cast the hook normally
                 castHook(player.getItemInHand(hand), player, level, 1f);
-                return InteractionResultHolder.success(player.getItemInHand(hand));
+                return InteractionResult.SUCCESS;
             }
         }
     }
@@ -277,7 +266,7 @@ public class TideFishingRodItem extends FishingRodItem {
     }
 
     @Override
-    public void releaseUsing(@NotNull ItemStack rod, @NotNull Level level, @NotNull LivingEntity user, int charge) {
+    public boolean releaseUsing(@NotNull ItemStack rod, @NotNull Level level, @NotNull LivingEntity user, int charge) {
         if (user instanceof Player player) {
             int chargeDifference = this.getUseDuration(rod, user) - charge;
             int chargeDuration = getChargeDuration(rod, user);
@@ -286,7 +275,9 @@ public class TideFishingRodItem extends FishingRodItem {
             if (chargeDifference > chargeDuration) chargeDifference = chargeDuration;
             float chargeMultiplier = ((float) chargeDifference / (float) chargeDuration) + 0.5f;
             castHook(rod, player, level, chargeMultiplier);
+            return true;
         }
+        return false;
     }
 
     public boolean isHookActive(Player player) {
@@ -331,14 +322,14 @@ public class TideFishingRodItem extends FishingRodItem {
                 // sunflower rod perk
                 if (rod.is(TideItems.SUNFLOWER_FISHING_ROD)) {
                     boolean canSeeSky = level.canSeeSky(player.blockPosition());
-                    boolean isSunny = level.isDay() && level.dimensionType().hasSkyLight() && !level.isRaining();
+                    boolean isSunny = level.isBrightOutside() && level.dimensionType().hasSkyLight() && !level.isRaining();
                     if (canSeeSky && isSunny) luck += 1;
                 }
 
                 // hybrid aquatic hook perks
                 if (CompatHelper.isHybridAquaticLoaded()) {
-                    if (CustomRodManager.getHook(rod).getItem().toString().matches("barbed_hook") && level.isDay()) speed += 1;
-                    if (CustomRodManager.getHook(rod).getItem().toString().matches("glowing_hook") && level.isNight()) speed += 1;
+                    if (CustomRodManager.getHook(rod).getItem().toString().matches("barbed_hook") && level.isBrightOutside()) speed += 1;
+                    if (CustomRodManager.getHook(rod).getItem().toString().matches("glowing_hook") && level.isDarkOutside()) speed += 1;
                     if (CustomRodManager.getHook(rod).getItem().toString().matches("magnetic_hook")) luck += 1;
                 }
 
@@ -356,7 +347,7 @@ public class TideFishingRodItem extends FishingRodItem {
         if (activeHook != null) {
             if (!level.isClientSide()) {
                 int durabilityLoss = activeHook.retrieve(rod, (ServerLevel) level, player);
-                /*? if >=1.21 {*/rod.hurtAndBreak(durabilityLoss, player, LivingEntity.getSlotForHand(player.getUsedItemHand()));
+                /*? if >=1.21 {*/rod.hurtAndBreak(durabilityLoss, player, player.getUsedItemHand().asEquipmentSlot());
                 /*?} else*//*rod.hurtAndBreak(durabilityLoss, player, p -> p.broadcastBreakEvent(player.getUsedItemHand()));*/
             }
 
@@ -410,10 +401,5 @@ public class TideFishingRodItem extends FishingRodItem {
         if (stack == null || stack.isEmpty()) return;
         ItemEntity item = player.drop(stack, false);
         if (item != null) item.setNoPickUpDelay();
-    }
-
-    @Override
-    public boolean isValidRepairItem(ItemStack stack, ItemStack repairCandidate) {
-        return repairCandidate.is(Items.STRING);
     }
 }

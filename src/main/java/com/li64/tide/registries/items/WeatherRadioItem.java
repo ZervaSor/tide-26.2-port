@@ -30,7 +30,7 @@ public class WeatherRadioItem extends BlockItem implements InformationalItem, To
 
     @Override
     public String getResult(ServerLevel level, ServerPlayer player) {
-        ServerLevelData data = level.serverLevelData;
+        net.minecraft.world.level.saveddata.WeatherData data = level.getWeatherData();
 
         int clearTime = data.getClearWeatherTime();
         int rainTime = data.getRainTime();

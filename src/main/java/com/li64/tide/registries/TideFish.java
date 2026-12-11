@@ -3164,7 +3164,7 @@ public class TideFish {
         @SuppressWarnings("unchecked")
         private <T extends Mob> void createSpawningItems(String key, FishEntityData<T> entityData) {
             EntityType<T> type = (EntityType<T>) TideEntityTypes.ENTITY_TYPES
-                    .computeIfAbsent(key, k -> entityData.createEntityBuilder().build(k));
+                    .computeIfAbsent(key, k -> entityData.createEntityBuilder().build(TideEntityTypes.entityKey(k)));
 
             Item egg = TideItems.register(key + "_spawn_egg", properties ->
                     new SpawnEggItem(properties.spawnEgg(type)));

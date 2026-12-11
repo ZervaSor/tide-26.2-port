@@ -136,7 +136,7 @@ public class TideFishingHook extends Projectile {
         double d0 = player.getX() - (double)f3 * 0.3D;
         double d1 = player.getEyeY();
         double d2 = player.getZ() - (double)f2 * 0.3D;
-        this.moveTo(d0, d1, d2, f1, f);
+        this.snapTo(d0, d1, d2, f1, f);
 
         Vec3 vec3 = new Vec3(-f3, Mth.clamp(-(f5 / f4), -2.5f, 1.75f), -f2);
         double d3 = vec3.length();
@@ -583,10 +583,10 @@ public class TideFishingHook extends Projectile {
     }
 
     @Override
-    public void addAdditionalSaveData(@NotNull CompoundTag tag) {}
+    protected void addAdditionalSaveData(@NotNull net.minecraft.world.level.storage.ValueOutput tag) {}
 
     @Override
-    public void readAdditionalSaveData(@NotNull CompoundTag tag) {}
+    protected void readAdditionalSaveData(@NotNull net.minecraft.world.level.storage.ValueInput tag) {}
 
     public void retrieve() {
         this.retrieve(false);
@@ -804,7 +804,7 @@ public class TideFishingHook extends Projectile {
                 TideUtils.findClosestNonWaterBiome(level(), blockPosition(), 12, 2).orElse(getBiome()),
                 netherOverride ? Level.NETHER : level().dimension(),
                 Mth.clamp(sampleTemperature() + temperatureAddition, -1.0f, 1.0f),
-                level().getMoonPhase(),
+                TideUtils.moonPhase(level(), blockPosition()),
                 SeasonsCompat.getSeason(level())
         );
     }

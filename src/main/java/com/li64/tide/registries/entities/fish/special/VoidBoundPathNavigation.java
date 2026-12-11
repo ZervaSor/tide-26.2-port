@@ -31,12 +31,12 @@ public class VoidBoundPathNavigation extends PathNavigation {
         if (!this.canUpdatePath()) return null;
         if (this.path != null && !this.path.isDone() && targets.contains(this.targetPos)) return this.path;
         else {
-            this.level.getProfiler().push("pathfind");
+            net.minecraft.util.profiling.Profiler.get().push("pathfind");
             BlockPos blockpos = offsetUpward ? this.mob.blockPosition().above() : this.mob.blockPosition();
             int i = (int)(followRange + (float)regionOffset);
             PathNavigationRegion pathnavigationregion = new PathNavigationRegion(this.level, blockpos.offset(-i, -i, -i), blockpos.offset(i, i, i));
             Path path = this.pathFinder.findPath(pathnavigationregion, this.mob, targets, followRange, accuracy, this.maxVisitedNodesMultiplier);
-            this.level.getProfiler().pop();
+            net.minecraft.util.profiling.Profiler.get().pop();
             if (path != null) {
                 this.targetPos = path.getTarget();
                 this.reachRange = accuracy;
@@ -64,8 +64,13 @@ public class VoidBoundPathNavigation extends PathNavigation {
     }
 
     public boolean isStableDestination(@NotNull BlockPos pos) {
-        return !this.level.getBlockState(pos).isSolidRender(this.level, pos);
+        return !this.level.getBlockState(pos).isSolidRender();
     }
 
     public void setCanFloat(boolean canSwim) {}
+
+    @Override
+    public boolean canNavigateGround() {
+        return false;
+    }
 }

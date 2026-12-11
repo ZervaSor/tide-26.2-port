@@ -38,8 +38,13 @@ public class LavaBoundPathNavigation extends PathNavigation {
     }
 
     public boolean isStableDestination(@NotNull BlockPos pos) {
-        return !this.level.getBlockState(pos).isSolidRender(this.level, pos);
+        return !this.level.getBlockState(pos).isSolidRender();
     }
 
     public void setCanFloat(boolean canSwim) {}
+
+    @Override
+    public boolean canNavigateGround() {
+        return false;
+    }
 }

@@ -10,7 +10,7 @@ import net.minecraft.network.chat.Style;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.SlotAccess;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -33,7 +33,7 @@ import java.util.List;
 /*?} else*//*import net.minecraft.core.NonNullList;*/
 
 public class FishSatchelItem extends AbstractTooltipItem {
-    private static final int BAR_COLOR = Mth.color(0.4f, 0.4f, 1.0f);
+    private static final int BAR_COLOR = net.minecraft.util.ARGB.colorFromFloat(1.0f, 0.4f, 0.4f, 1.0f);
 
     public FishSatchelItem(Item.Properties properties) {
         super(properties);
@@ -54,11 +54,11 @@ public class FishSatchelItem extends AbstractTooltipItem {
     }
 
     @Override
-    public @NotNull InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand used) {
+    public @NotNull InteractionResult use(Level level, Player player, InteractionHand used) {
         ItemStack satchel = player.getItemInHand(used);
         TideItemData.FISH_SATCHEL_OPENED.set(satchel, !TideItemData.FISH_SATCHEL_OPENED.getOrDefault(satchel, false));
         player.playSound(SoundEvents.ARMOR_EQUIP_LEATHER/*? if >=1.21 {*/.value()/*?}*/, 0.8f, 0.8f + player.level().getRandom().nextFloat() * 0.4f);
-        return InteractionResultHolder.success(satchel);
+        return InteractionResult.SUCCESS;
     }
 
     @Override
@@ -142,9 +142,12 @@ public class FishSatchelItem extends AbstractTooltipItem {
     //? if >=1.21 {
     @Override
     public @NotNull Optional<TooltipComponent> getTooltipImage(ItemStack stack) {
-        return !stack.has(DataComponents.HIDE_TOOLTIP) && !stack.has(DataComponents.HIDE_ADDITIONAL_TOOLTIP)
+        net.minecraft.world.item.component.TooltipDisplay display = stack.getOrDefault(DataComponents.TOOLTIP_DISPLAY, net.minecraft.world.item.component.TooltipDisplay.DEFAULT);
+        return display.shows(DataComponents.BUNDLE_CONTENTS)
                 ? Optional.ofNullable(TideItemData.SATCHEL_CONTENTS.getOrDefault(stack, new SatchelContents()))
-                .map(contents -> new BundleTooltip(new BundleContents(contents.items())))
+                .map(contents -> new BundleTooltip(new BundleContents(contents.items().stream()
+                        .filter(item -> !item.isEmpty())
+                        .map(net.minecraft.world.item.ItemStackTemplate::fromNonEmptyStack).toList())))
                 : Optional.empty();
     }
     //?} else {
@@ -164,7 +167,7 @@ public class FishSatchelItem extends AbstractTooltipItem {
         SatchelContents contents = TideItemData.SATCHEL_CONTENTS.get(entity.getItem());
         if (contents == null) return;
         TideItemData.SATCHEL_CONTENTS.set(entity.getItem(), new SatchelContents());
-        /*? if >=1.21 {*/ItemUtils.onContainerDestroyed(entity, List.copyOf(contents.items()));
+        /*? if >=1.21 {*/ItemUtils.onContainerDestroyed(entity, contents.items().stream());
         /*?} else*//*ItemUtils.onContainerDestroyed(entity, contents.items().stream());*/
     }
 

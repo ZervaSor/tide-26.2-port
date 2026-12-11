@@ -31,12 +31,7 @@ public interface NetworkPlatform {
 }
 //?} else {
 /*import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.Identifier;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.player.Player;
 
-import java.util.function.BiConsumer;
-import java.util.function.Function;
 
 public interface NetworkPlatform {
     <T> void registerClientBoundPacket(Class<T> msgClass, Identifier id,

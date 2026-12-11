@@ -27,7 +27,7 @@ public class LunarCalendarItem extends BlockItem implements InformationalItem, T
 
     @Override
     public String getResult(ServerLevel level, ServerPlayer player) {
-        return Integer.toString(level.getMoonPhase());
+        return Integer.toString(com.li64.tide.util.TideUtils.moonPhase(level, player.blockPosition()));
     }
 
     @Override

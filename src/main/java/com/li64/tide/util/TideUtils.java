@@ -21,6 +21,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Climate;
 import net.minecraft.world.level.storage.loot.LootParams;
@@ -60,7 +62,7 @@ public class TideUtils {
 
     public static Item itemFromLocation(Identifier location) {
         return BuiltInRegistries.ITEM.getOptional(location).orElse(
-                BuiltInRegistries.ITEM.get(BuiltInRegistries.ITEM.getKey(Items.AIR)));
+                BuiltInRegistries.ITEM.getValue(BuiltInRegistries.ITEM.getKey(Items.AIR)));
     }
 
     public static Optional<FishData> getStrongest(List<ItemStack> hookedItems) {
@@ -177,11 +179,11 @@ public class TideUtils {
     }
 
     public static Identifier holderId(Holder<Item> holder) {
-        return holder.unwrap().map(ResourceKey::location, BuiltInRegistries.ITEM::getKey);
+        return holder.unwrap().map(ResourceKey::identifier, BuiltInRegistries.ITEM::getKey);
     }
 
     public static long getTimeOfDay(ServerLevel level) {
-        return level.getDayTime() % 24000;
+        return level.getOverworldClockTime() % 24000;
     }
 
     //? if >=1.21 {
@@ -247,4 +249,9 @@ public class TideUtils {
         return new Divisor(target, i);
     }
     *///?}
+
+    /** 26.x: moon phase is an environment attribute; returns the index 0-7 like the old Level#getMoonPhase. */
+    public static int moonPhase(LevelReader level, BlockPos pos) {
+        return level.environmentAttributes().getValue(EnvironmentAttributes.MOON_PHASE, pos).index();
+    }
 }

@@ -35,8 +35,6 @@ public class TideSimpleTrigger extends SimpleCriterionTrigger<TideSimpleTrigger.
 import net.minecraft.advancements.criterion.*;
 import com.google.gson.JsonObject;
 import net.minecraft.resources.Identifier;
-import net.minecraft.server.level.ServerPlayer;
-import org.jetbrains.annotations.NotNull;
 
 public class TideSimpleTrigger extends SimpleCriterionTrigger<TideSimpleTrigger.TriggerInstance> {
     private final Identifier id;
