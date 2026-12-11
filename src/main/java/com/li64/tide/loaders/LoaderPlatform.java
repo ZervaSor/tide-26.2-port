@@ -14,8 +14,7 @@ public interface LoaderPlatform {
     String getPlatformName();
 
     default String getMCVersion() {
-        /*? if >=1.21 {*/return "1.21.1";
-        /*?} else*//*return "1.20.1";*/
+        return net.minecraft.SharedConstants.getCurrentVersion().name();
     }
 
     boolean isModLoaded(String modId);

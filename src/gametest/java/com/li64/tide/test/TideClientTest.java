@@ -46,6 +46,11 @@ public class TideClientTest implements FabricClientGameTest {
             ctx.getInput().pressMouse(GLFW.GLFW_MOUSE_BUTTON_RIGHT);
             ctx.waitTicks(10);
 
+            // night shot: glowing eyes, luminescent jellyfish and the jelly torch under shaders
+            server.runCommand("time set midnight");
+            ctx.waitTicks(40);
+            ctx.takeScreenshot("tide-night");
+
             ctx.setScreen(() -> new FishingJournal(ctx.computeOnClient(mc -> mc.player)));
             ctx.waitTicks(20);
             ctx.takeScreenshot("tide-journal");
