@@ -1,7 +1,7 @@
 package com.li64.tide.data.loot;
 
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.storage.loot.LootTable;
 
@@ -11,7 +11,7 @@ public interface LootTableRef {
     //? if >=1.21 {
     default ResourceKey<LootTable> get() { return this.getKey(); }
 
-    static LootTableRef createNew(ResourceLocation id) {
+    static LootTableRef createNew(Identifier id) {
         return of(ResourceKey.create(Registries.LOOT_TABLE, id));
     }
 
@@ -19,18 +19,18 @@ public interface LootTableRef {
         return new KeyedLootTableRef(key);
     }
     //?} else {
-    /*default ResourceLocation get() { return this.getId(); }
+    /*default Identifier get() { return this.getId(); }
 
-    static LootTableRef createNew(ResourceLocation id) {
+    static LootTableRef createNew(Identifier id) {
         return new IdLootTableRef(id);
     }
 
-    static LootTableRef of(ResourceLocation id) {
+    static LootTableRef of(Identifier id) {
         return createNew(id);
     }
     *///?}
 
     ResourceKey<LootTable> getKey();
-    ResourceLocation getId();
+    Identifier getId();
     LootTable getTable(MinecraftServer server);
 }

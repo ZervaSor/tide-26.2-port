@@ -12,7 +12,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -29,7 +29,7 @@ import net.minecraft.world.level.storage.loot.LootTable;
 /*? if <1.21 {*/
 /*import com.mojang.math.Divisor;
 import it.unimi.dsi.fastutil.ints.IntIterator;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 *///?}
 
 import java.text.DecimalFormat;
@@ -58,7 +58,7 @@ public class TideUtils {
                 stack), player);
     }
 
-    public static Item itemFromLocation(ResourceLocation location) {
+    public static Item itemFromLocation(Identifier location) {
         return BuiltInRegistries.ITEM.getOptional(location).orElse(
                 BuiltInRegistries.ITEM.get(BuiltInRegistries.ITEM.getKey(Items.AIR)));
     }
@@ -171,12 +171,12 @@ public class TideUtils {
         return String.format("%02d:%02d", hour, minute);
     }
 
-    public static ResourceLocation sprite(String path) {
+    public static Identifier sprite(String path) {
         /*? if >=1.21 {*/ return Tide.resource(path);
         /*?} else*//*return Tide.resource("textures/gui/sprites/" + path + ".png");*/
     }
 
-    public static ResourceLocation holderId(Holder<Item> holder) {
+    public static Identifier holderId(Holder<Item> holder) {
         return holder.unwrap().map(ResourceKey::location, BuiltInRegistries.ITEM::getKey);
     }
 
@@ -189,15 +189,15 @@ public class TideUtils {
         return server.reloadableRegistries().getLootTable(key);
     }
     //?} else {
-    /*public static LootTable getLootTable(ResourceLocation id, MinecraftServer server) {
+    /*public static LootTable getLootTable(Identifier id, MinecraftServer server) {
          return server.getLootData().getLootTable(id);
     }
 
-    public static void blitNineSliced(GuiGraphics graphics, ResourceLocation tex, int x, int y, int width, int height, int sliceWidth, int sliceHeight, int uWidth, int vHeight, int textureX, int textureY, int textureWidth, int textureHeight) {
+    public static void blitNineSliced(GuiGraphicsExtractor graphics, Identifier tex, int x, int y, int width, int height, int sliceWidth, int sliceHeight, int uWidth, int vHeight, int textureX, int textureY, int textureWidth, int textureHeight) {
         blitNineSliced(graphics, tex, x, y, width, height, sliceWidth, sliceHeight, sliceWidth, sliceHeight, uWidth, vHeight, textureX, textureY, textureWidth, textureHeight);
     }
 
-    public static void blitNineSliced(GuiGraphics graphics, ResourceLocation tex, int x, int y, int width, int height, int left, int top, int right, int bottom, int uWidth, int vHeight, int uOffset, int vOffset, int textureWidth, int textureHeight) {
+    public static void blitNineSliced(GuiGraphicsExtractor graphics, Identifier tex, int x, int y, int width, int height, int left, int top, int right, int bottom, int uWidth, int vHeight, int uOffset, int vOffset, int textureWidth, int textureHeight) {
         left = Math.min(left, width / 2);
         right = Math.min(right, width / 2);
         top = Math.min(top, height / 2);
@@ -225,7 +225,7 @@ public class TideUtils {
         }
     }
 
-    private static void blitRepeating(GuiGraphics graphics, ResourceLocation atlasLocation, int x, int y, int width, int height, int uOffset, int vOffset, int uWidth, int uHeight, int textureWidth, int textureHeight) {
+    private static void blitRepeating(GuiGraphicsExtractor graphics, Identifier atlasLocation, int x, int y, int width, int height, int uOffset, int vOffset, int uWidth, int uHeight, int textureWidth, int textureHeight) {
         int i = x;
         int j;
         for(IntIterator intIterator = slices(width, uWidth); intIterator.hasNext(); i += j) {

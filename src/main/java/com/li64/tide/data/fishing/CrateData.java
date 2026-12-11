@@ -17,7 +17,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -32,7 +32,7 @@ import java.util.Optional;
 
 public record CrateData(BlockStateProvider blockProvider,
                         /*? if >= 1.21 {*/Optional<ResourceKey<LootTable>> lootTable,
-                        /*?} else*//*Optional<ResourceLocation> lootTable,*/
+                        /*?} else*//*Optional<Identifier> lootTable,*/
                         List<String> associatedMods,
                         List<FishingCondition> conditions,
                         List<FishingModifier> modifiers,
@@ -41,7 +41,7 @@ public record CrateData(BlockStateProvider blockProvider,
     public static final Codec<CrateData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             BlockStateProvider.CODEC.fieldOf("block").forGetter(CrateData::blockProvider),
             /*? if >= 1.21 {*/ResourceKey.codec(Registries.LOOT_TABLE).optionalFieldOf("loot_table").forGetter(CrateData::lootTable),
-            /*?} else*//*ResourceLocation.CODEC.optionalFieldOf("loot_table").forGetter(CrateData::lootTable),*/
+            /*?} else*//*Identifier.CODEC.optionalFieldOf("loot_table").forGetter(CrateData::lootTable),*/
             Codec.STRING.listOf().optionalFieldOf("associated_mods", List.of()).forGetter(CrateData::associatedMods),
             FishingCondition.CODEC.listOf().optionalFieldOf("conditions", List.of()).forGetter(CrateData::conditions),
             FishingModifier.CODEC.listOf().optionalFieldOf("modifiers", List.of()).forGetter(CrateData::modifiers),
@@ -75,7 +75,7 @@ public record CrateData(BlockStateProvider blockProvider,
     @Override
     public MutableComponent getTestKey() {
         if (lootTable.isEmpty()) return Component.translatable("commands.fishing.entries.crate.unknown");
-        ResourceLocation tableLocation = lootTable.get()/*? if >=1.21 {*/.location()/*?}*/;
+        Identifier tableLocation = lootTable.get()/*? if >=1.21 {*/.location()/*?}*/;
         return Component.translatable("commands.fishing.entries.crate").append(" \"")
                 .append(Component.literal(tableLocation.toString())).append("\"");
     }
@@ -87,7 +87,7 @@ public record CrateData(BlockStateProvider blockProvider,
     public static class Builder {
         private BlockStateProvider block;
         /*? if >= 1.21 {*/private ResourceKey<LootTable> lootKey;
-         /*?} else*//*private ResourceLocation lootKey;*/
+         /*?} else*//*private Identifier lootKey;*/
 
         private final List<FishingCondition> conditions = new ArrayList<>();
         private final List<FishingModifier> modifiers = new ArrayList<>();
@@ -121,7 +121,7 @@ public record CrateData(BlockStateProvider blockProvider,
             return this.lootTable(lootKey.location());
         }
 
-        public Builder lootTable(ResourceLocation lootKey) {
+        public Builder lootTable(Identifier lootKey) {
             this.lootKey = lootKey;
             return this;
         }
@@ -221,7 +221,7 @@ public record CrateData(BlockStateProvider blockProvider,
             this.build(Tide.resource(path), output);
         }
 
-        public void build(ResourceLocation path, SimpleDataOutput<CrateData> output) {
+        public void build(Identifier path, SimpleDataOutput<CrateData> output) {
             output.accept(path, build());
         }
 

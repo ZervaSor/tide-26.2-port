@@ -16,17 +16,17 @@ import com.mojang.blaze3d.vertex.*;
 import net.minecraft.client.GameNarrator;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.LightTexture;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
@@ -40,15 +40,15 @@ import java.util.stream.Collectors;
 public class FishingJournal extends Screen {
     public static final int TEXT_COLOR = 0xc09473;
 
-    static final ResourceLocation BACKGROUND = Tide.resource("textures/gui/journal/journal_bg.png");
+    static final Identifier BACKGROUND = Tide.resource("textures/gui/journal/journal_bg.png");
     static final int BG_WIDTH = 400;
     static final int BG_HEIGHT = 260;
 
-    static final ResourceLocation LINE_TOP = TideUtils.sprite("journal/line_top");
-    static final ResourceLocation LINE_BOTTOM = TideUtils.sprite("journal/line_bottom");
+    static final Identifier LINE_TOP = TideUtils.sprite("journal/line_top");
+    static final Identifier LINE_BOTTOM = TideUtils.sprite("journal/line_bottom");
 
-    static final ResourceLocation FISHY_NOTE_ICON = Tide.resource("textures/gui/journal/fishy_note_icon.png");
-    static final ResourceLocation FISHY_NOTE_ICON_SELECTED = Tide.resource("textures/gui/journal/fishy_note_icon_selected.png");
+    static final Identifier FISHY_NOTE_ICON = Tide.resource("textures/gui/journal/fishy_note_icon.png");
+    static final Identifier FISHY_NOTE_ICON_SELECTED = Tide.resource("textures/gui/journal/fishy_note_icon_selected.png");
 
     private static final int AREA_HEIGHT = 190;
     private static final int CELL_SIZE = 22;
@@ -239,7 +239,7 @@ public class FishingJournal extends Screen {
     }
 
     @Override
-    public void render(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+    public void render(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         //? if >=1.21 {
         float deltaTicks = Minecraft.getInstance().getTimer().getRealtimeDeltaTicks();
         //?} else {
@@ -380,12 +380,12 @@ public class FishingJournal extends Screen {
         this.didClick = false;
     }
 
-    private void drawOutline(@NotNull GuiGraphics graphics, ItemStack stack, int x, int y) {
+    private void drawOutline(@NotNull GuiGraphicsExtractor graphics, ItemStack stack, int x, int y) {
         final int[][] offs = {{1, 0}, {0, 1}, {-1, 0}, {0, -1}};
         for (int[] off : offs) renderItemSilhouette(graphics, stack, x + off[0], y + off[1]);
     }
 
-    public static void renderTextureSilhouette(GuiGraphics graphics, ResourceLocation texture, int x, int y, int w, int h) {
+    public static void renderTextureSilhouette(GuiGraphicsExtractor graphics, Identifier texture, int x, int y, int w, int h) {
         RenderSystem.setShaderTexture(0, texture);
         RenderSystem.setShader(TideCoreShaders::fullWhite);
         Matrix4f pose = graphics.pose().last().pose();
@@ -408,7 +408,7 @@ public class FishingJournal extends Screen {
         *///?}
     }
 
-    public static void renderItemSilhouette(GuiGraphics graphics, ItemStack stack, int x, int y) {
+    public static void renderItemSilhouette(GuiGraphicsExtractor graphics, ItemStack stack, int x, int y) {
         Minecraft minecraft = Minecraft.getInstance();
         BakedModel model = minecraft.getItemRenderer().getModel(stack, minecraft.level, minecraft.player, 0);
 

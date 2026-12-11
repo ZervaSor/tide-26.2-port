@@ -5,7 +5,7 @@ import com.li64.tide.data.rods.BaitContents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 
 public final class TideItemData {
@@ -43,7 +43,7 @@ public final class TideItemData {
     public static final ItemDataKey<ResourceKey<Item>> FISHY_NOTE_VARIANT = new NbtItemDataKey<>(
             "FishyNoteVariant", tag -> {
                 if (!tag.contains("FishyNoteVariant")) return null;
-                return ResourceKey.create(Registries.ITEM, ResourceLocation.tryParse(tag.getString("FishyNoteVariant")));
+                return ResourceKey.create(Registries.ITEM, Identifier.tryParse(tag.getString("FishyNoteVariant")));
             },
             (tag, value) -> tag.putString("FishyNoteVariant", value.location().toString()));
     public static final ItemDataKey<SatchelContents> SATCHEL_CONTENTS = new NbtItemDataKey<>(

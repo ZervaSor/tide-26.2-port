@@ -5,7 +5,7 @@ import com.li64.tide.config.TideConfig;
 import com.terraformersmc.modmenu.api.ConfigScreenFactory;
 import com.terraformersmc.modmenu.api.ModMenuApi;
 import me.shedaniel.autoconfig.AutoConfig;
-import net.fabricmc.api.Environment;
+import net.minecraft.util.profiling.jfr.Environment;
 
 import static net.fabricmc.api.EnvType.CLIENT;
 

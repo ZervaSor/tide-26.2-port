@@ -7,17 +7,17 @@ import com.li64.tide.data.fishing.conditions.types.DimensionsCondition;
 import com.li64.tide.data.fishing.conditions.types.FishingMediumCondition;
 import com.li64.tide.data.fishing.mediums.FishingMedium;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
 public class DimensionsComponent extends ProfileComponent {
-    private static final ResourceLocation DIMENSIONS = Tide.resource("textures/gui/journal/dimensions.png");
+    private static final Identifier DIMENSIONS = Tide.resource("textures/gui/journal/dimensions.png");
     private static final Component TITLE = Component.translatable("journal.info.dimensions.title");
 
     public List<ResourceKey<Level>> dimensions;
@@ -35,7 +35,7 @@ public class DimensionsComponent extends ProfileComponent {
     }
 
     @Override
-    public void render(@NotNull GuiGraphics graphics, Font font, int x, int y, int mouseX, int mouseY, float partialTick) {
+    public void render(@NotNull GuiGraphicsExtractor graphics, Font font, int x, int y, int mouseX, int mouseY, float partialTick) {
         int center = x + AREA_WIDTH / 2;
         graphics.drawString(font, TITLE, center - font.width(TITLE) / 2, y, TEXT_COLOR, false);
 

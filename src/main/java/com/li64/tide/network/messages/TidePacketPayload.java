@@ -1,14 +1,14 @@
 package com.li64.tide.network.messages;
 
 import com.li64.tide.network.TideMessages;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
 
 //? if >=1.21.1 {
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 
 public interface TidePacketPayload extends CustomPacketPayload {
-    ResourceLocation id();
+    Identifier id();
 
     @Override
     default @NotNull Type<? extends CustomPacketPayload> type() {
@@ -17,6 +17,6 @@ public interface TidePacketPayload extends CustomPacketPayload {
 }
 //?} else {
 /*public interface TidePacketPayload {
-    ResourceLocation id();
+    Identifier id();
 }
 *///?}

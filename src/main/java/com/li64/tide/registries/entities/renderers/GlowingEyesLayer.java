@@ -1,7 +1,7 @@
 package com.li64.tide.registries.entities.renderers;
 
 import com.li64.tide.registries.entities.models.FishModel;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.EyesLayer;
 import net.minecraft.world.entity.Mob;

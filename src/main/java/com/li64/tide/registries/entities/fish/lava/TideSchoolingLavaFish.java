@@ -4,7 +4,7 @@ import com.mojang.datafixers.DataFixUtils;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.level.Level;
@@ -103,7 +103,7 @@ public class TideSchoolingLavaFish extends TideLavaFish {
 
     //? if >=1.21 {
     @Override
-    public @Nullable SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, @Nullable SpawnGroupData groupData) {
+    public @Nullable SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason spawnType, @Nullable SpawnGroupData groupData) {
         super.finalizeSpawn(level, difficulty, spawnType, groupData);
         if (groupData == null) groupData = new SchoolSpawnGroupData(this);
         else this.startFollowing(((SchoolSpawnGroupData) groupData).leader);
@@ -111,7 +111,7 @@ public class TideSchoolingLavaFish extends TideLavaFish {
     }
     //?} else {
     /*@Override
-    public @Nullable SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, @Nullable SpawnGroupData groupData, @Nullable CompoundTag tag) {
+    public @Nullable SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason spawnType, @Nullable SpawnGroupData groupData, @Nullable CompoundTag tag) {
         super.finalizeSpawn(level, difficulty, spawnType, groupData, tag);
         if (groupData == null) groupData = new SchoolSpawnGroupData(this);
         else this.startFollowing(((SchoolSpawnGroupData) groupData).leader);

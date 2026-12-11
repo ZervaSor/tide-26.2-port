@@ -3,14 +3,14 @@ package com.li64.tide.registries.entities.fish.lava;
 import com.li64.tide.data.FishLengthHolder;
 import com.li64.tide.data.TideTags;
 import com.li64.tide.data.fishing.FishData;
-import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -28,7 +28,7 @@ import net.minecraft.world.entity.ai.goal.PanicGoal;
 import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.util.DefaultRandomPos;
-import net.minecraft.world.entity.animal.Bucketable;
+import net.minecraft.world.entity.Bucketable;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -53,7 +53,7 @@ public class TideLavaFish extends LavaAnimal implements Bucketable, FishLengthHo
 
     public TideLavaFish(EntityType<? extends LavaAnimal> entityType, Level level) {
         super(entityType, level);
-        ResourceLocation key = BuiltInRegistries.ENTITY_TYPE.getKey(entityType);
+        Identifier key = BuiltInRegistries.ENTITY_TYPE.getKey(entityType);
         Item fishItem = BuiltInRegistries.ITEM.getOptional(key).orElseThrow();
         this.bucketItem = BuiltInRegistries.ITEM.getOptional(key.withSuffix("_bucket")).orElseThrow();
         this.length = FishData.get(fishItem).map(data -> data.getRandomLength(getRandom())).orElse(0.0);

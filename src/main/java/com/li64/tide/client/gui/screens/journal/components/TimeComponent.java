@@ -5,16 +5,16 @@ import com.li64.tide.client.gui.screens.journal.ProfileComponent;
 import com.li64.tide.data.fishing.conditions.types.TimeRange;
 import com.li64.tide.util.TideUtils;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
 public class TimeComponent extends BarComponent {
-    private static final ResourceLocation TIME_BAR = Tide.resource("textures/gui/journal/time_bar.png");
+    private static final Identifier TIME_BAR = Tide.resource("textures/gui/journal/time_bar.png");
     private static final Component TITLE = Component.translatable("journal.info.time.title");
 
     private final List<TimeRange> ranges;
@@ -24,7 +24,7 @@ public class TimeComponent extends BarComponent {
     }
 
     @Override
-    public void render(@NotNull GuiGraphics graphics, Font font, int x, int y, int mouseX, int mouseY, float partialTick) {
+    public void render(@NotNull GuiGraphicsExtractor graphics, Font font, int x, int y, int mouseX, int mouseY, float partialTick) {
         int center = x + ProfileComponent.AREA_WIDTH / 2;
 
         // render empty time bar

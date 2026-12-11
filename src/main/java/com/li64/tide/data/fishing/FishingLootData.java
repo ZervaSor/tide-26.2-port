@@ -16,7 +16,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -27,7 +27,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public record FishingLootData(/*? if >= 1.21 {*/ResourceKey<LootTable> lootTable,
-                              /*?} else*//*ResourceLocation lootTable,*/
+                              /*?} else*//*Identifier lootTable,*/
                               List<String> associatedMods,
                               List<FishingCondition> conditions,
                               List<FishingModifier> modifiers,
@@ -35,7 +35,7 @@ public record FishingLootData(/*? if >= 1.21 {*/ResourceKey<LootTable> lootTable
 
     public static final Codec<FishingLootData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             /*? if >= 1.21 {*/ResourceKey.codec(Registries.LOOT_TABLE).fieldOf("loot_table").forGetter(FishingLootData::lootTable),
-             /*?} else*//*ResourceLocation.CODEC.fieldOf("loot_table").forGetter(FishingLootData::lootTable),*/
+             /*?} else*//*Identifier.CODEC.fieldOf("loot_table").forGetter(FishingLootData::lootTable),*/
             Codec.STRING.listOf().optionalFieldOf("associated_mods", List.of()).forGetter(FishingLootData::associatedMods),
             FishingCondition.CODEC.listOf().optionalFieldOf("conditions", List.of()).forGetter(FishingLootData::conditions),
             FishingModifier.CODEC.listOf().optionalFieldOf("modifiers", List.of()).forGetter(FishingLootData::modifiers),
@@ -73,7 +73,7 @@ public record FishingLootData(/*? if >= 1.21 {*/ResourceKey<LootTable> lootTable
 
     public static class Builder {
         /*? if >= 1.21 {*/private ResourceKey<LootTable> lootKey;
-         /*?} else*//*private ResourceLocation lootKey;*/
+         /*?} else*//*private Identifier lootKey;*/
 
         private final List<FishingCondition> conditions = new ArrayList<>();
         private final List<FishingModifier> modifiers = new ArrayList<>();
@@ -97,7 +97,7 @@ public record FishingLootData(/*? if >= 1.21 {*/ResourceKey<LootTable> lootTable
             return this.lootTable(lootKey.location());
         }
 
-        public Builder lootTable(ResourceLocation lootKey) {
+        public Builder lootTable(Identifier lootKey) {
             this.lootKey = lootKey;
             return this;
         }
@@ -181,7 +181,7 @@ public record FishingLootData(/*? if >= 1.21 {*/ResourceKey<LootTable> lootTable
             this.build(Tide.resource(path), output);
         }
 
-        public void build(ResourceLocation path, SimpleDataOutput<FishingLootData> output) {
+        public void build(Identifier path, SimpleDataOutput<FishingLootData> output) {
             output.accept(path, build());
         }
 

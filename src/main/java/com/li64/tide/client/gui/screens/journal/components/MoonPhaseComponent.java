@@ -3,15 +3,15 @@ package com.li64.tide.client.gui.screens.journal.components;
 import com.li64.tide.Tide;
 import com.li64.tide.client.gui.screens.journal.ProfileComponent;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
 public class MoonPhaseComponent extends ProfileComponent {
-    private static final ResourceLocation MOON_PHASES = Tide.resource("textures/gui/journal/moon_phases.png");
+    private static final Identifier MOON_PHASES = Tide.resource("textures/gui/journal/moon_phases.png");
     private static final Component TITLE = Component.translatable("journal.info.moon_phase.title");
 
     public List<Integer> phases;
@@ -21,7 +21,7 @@ public class MoonPhaseComponent extends ProfileComponent {
     }
 
     @Override
-    public void render(@NotNull GuiGraphics graphics, Font font, int x, int y, int mouseX, int mouseY, float partialTick) {
+    public void render(@NotNull GuiGraphicsExtractor graphics, Font font, int x, int y, int mouseX, int mouseY, float partialTick) {
         int center = x + AREA_WIDTH / 2;
         graphics.drawString(font, TITLE, center - font.width(TITLE) / 2, y, TEXT_COLOR, false);
 

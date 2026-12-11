@@ -4,14 +4,14 @@ import com.li64.tide.Tide;
 import com.li64.tide.client.gui.screens.journal.ProfileComponent;
 import com.li64.tide.util.TideUtils;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import org.jetbrains.annotations.NotNull;
 
 public class TemperatureComponent extends BarComponent {
-    private static final ResourceLocation TEMP_BAR = Tide.resource("textures/gui/journal/temp_bar.png");
+    private static final Identifier TEMP_BAR = Tide.resource("textures/gui/journal/temp_bar.png");
     private static final Component TITLE = Component.translatable("journal.info.climate.title");
 
     private final float minTemp;
@@ -23,7 +23,7 @@ public class TemperatureComponent extends BarComponent {
     }
 
     @Override
-    public void render(@NotNull GuiGraphics graphics, Font font, int x, int y, int mouseX, int mouseY, float partialTick) {
+    public void render(@NotNull GuiGraphicsExtractor graphics, Font font, int x, int y, int mouseX, int mouseY, float partialTick) {
         int center = x + ProfileComponent.AREA_WIDTH / 2;
 
         // render temperature bar

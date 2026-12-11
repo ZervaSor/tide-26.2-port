@@ -4,9 +4,9 @@ package com.li64.tide.data.triggers;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.advancements.critereon.ContextAwarePredicate;
-import net.minecraft.advancements.critereon.EntityPredicate;
-import net.minecraft.advancements.critereon.SimpleCriterionTrigger;
+import net.minecraft.advancements.predicates.ContextAwarePredicate;
+import net.minecraft.advancements.predicates.entity.EntityPredicate;
+import net.minecraft.advancements.triggers.SimpleCriterionTrigger;
 import net.minecraft.server.level.ServerPlayer;
 import org.jetbrains.annotations.NotNull;
 
@@ -32,21 +32,21 @@ public class TideSimpleTrigger extends SimpleCriterionTrigger<TideSimpleTrigger.
 }
 //?} else {
 /*import com.li64.tide.Tide;
-import net.minecraft.advancements.critereon.*;
+import net.minecraft.advancements.criterion.*;
 import com.google.gson.JsonObject;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import org.jetbrains.annotations.NotNull;
 
 public class TideSimpleTrigger extends SimpleCriterionTrigger<TideSimpleTrigger.TriggerInstance> {
-    private final ResourceLocation id;
+    private final Identifier id;
 
     public TideSimpleTrigger(String name) {
         this.id = Tide.resource(name);
     }
 
     @Override
-    public @NotNull ResourceLocation getId() {
+    public @NotNull Identifier getId() {
         return this.id;
     }
 
@@ -60,15 +60,15 @@ public class TideSimpleTrigger extends SimpleCriterionTrigger<TideSimpleTrigger.
     }
 
     public static class TriggerInstance extends AbstractCriterionTriggerInstance {
-        final ResourceLocation id;
+        final Identifier id;
 
-        public TriggerInstance(ResourceLocation id, ContextAwarePredicate context) {
+        public TriggerInstance(Identifier id, ContextAwarePredicate context) {
             super(id, context);
             this.id = id;
         }
 
         @Override
-        public @NotNull ResourceLocation getCriterion() {
+        public @NotNull Identifier getCriterion() {
             return id;
         }
 

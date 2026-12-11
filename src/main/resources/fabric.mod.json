@@ -16,7 +16,6 @@
   "entrypoints": {
     "main": ["com.li64.tide.loaders.fabric.FabricEntrypoint"],
     "client": ["com.li64.tide.loaders.fabric.FabricClientEntrypoint"],
-    "fabric-datagen": ["com.li64.tide.datagen.fabric.TideDataGenerator"],
     "modmenu": ["com.li64.tide.compat.modmenu.ModMenuCompat"]
   },
   "mixins": ["tide.mixins.json"],

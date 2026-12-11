@@ -7,19 +7,19 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import org.jetbrains.annotations.NotNull;
 
-/*? if >=1.21*/import net.minecraft.util.FastColor;
+/*? if >=1.21*/import net.minecraft.util.ARGB;
 
 public class StarArrowRenderer extends EntityRenderer<StarArrow> {
-    public static final ResourceLocation STAR_ARROW_LOCATION = Tide.resource("textures/entity/projectiles/star_arrow.png");
+    public static final Identifier STAR_ARROW_LOCATION = Tide.resource("textures/entity/projectiles/star_arrow.png");
 
     private final StarArrowModel model;
 
@@ -28,7 +28,7 @@ public class StarArrowRenderer extends EntityRenderer<StarArrow> {
         this.model = new StarArrowModel(context.bakeLayer(StarArrowModel.MODEL_LOCATION));
     }
 
-    public @NotNull ResourceLocation getTextureLocation(StarArrow arrow) {
+    public @NotNull Identifier getTextureLocation(StarArrow arrow) {
         return STAR_ARROW_LOCATION;
     }
 
@@ -47,7 +47,7 @@ public class StarArrowRenderer extends EntityRenderer<StarArrow> {
         poseStack.scale(1, -1, 1);
         poseStack.translate(0, -1.28, 0);
         VertexConsumer buffer = bufferSource.getBuffer(RenderType.entityCutoutNoCull(getTextureLocation(entity)));
-        /*? if >=1.21 {*/model.renderToBuffer(poseStack, buffer, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, FastColor.ARGB32.color(255, 255, 255, 255));
+        /*? if >=1.21 {*/model.renderToBuffer(poseStack, buffer, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, ARGB.ARGB32.color(255, 255, 255, 255));
         /*?} else*//*model.renderToBuffer(poseStack, buffer, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 1f, 1f, 1f, 1f);*/
         poseStack.popPose();
     }

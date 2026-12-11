@@ -10,7 +10,7 @@ import com.li64.tide.util.TideUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.FluidTags;
@@ -18,8 +18,8 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.animal.AbstractSchoolingFish;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.animal.fish.AbstractSchoolingFish;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -35,7 +35,7 @@ public class TideFishEntity extends AbstractSchoolingFish {
 
     public TideFishEntity(EntityType<? extends AbstractSchoolingFish> entityType, Level level) {
         super(entityType, level);
-        ResourceLocation key = BuiltInRegistries.ENTITY_TYPE.getKey(entityType);
+        Identifier key = BuiltInRegistries.ENTITY_TYPE.getKey(entityType);
         this.bucketItem = BuiltInRegistries.ITEM.getOptional(key.withSuffix("_bucket")).orElseThrow();
     }
 
@@ -67,7 +67,7 @@ public class TideFishEntity extends AbstractSchoolingFish {
 
     @SuppressWarnings("deprecation")
     public static <T extends Mob> boolean checkWaterFishSpawnRules(EntityType<T> entityType, ServerLevelAccessor level,
-                                                                   MobSpawnType spawnType, BlockPos pos, RandomSource random) {
+                                                                   EntitySpawnReason spawnType, BlockPos pos, RandomSource random) {
         if (pos.getY() > level.getSeaLevel()
                 || !level.getFluidState(pos.below()).is(FluidTags.WATER)
                 || !level.getBlockState(pos.above()).is(Blocks.WATER)) return false;
@@ -77,7 +77,7 @@ public class TideFishEntity extends AbstractSchoolingFish {
 
     @SuppressWarnings("deprecation")
     public static <T extends Mob> boolean checkLavaFishSpawnRules(EntityType<T> entityType, ServerLevelAccessor level,
-                                                                   MobSpawnType spawnType, BlockPos pos, RandomSource random) {
+                                                                   EntitySpawnReason spawnType, BlockPos pos, RandomSource random) {
         if (pos.getY() > level.getSeaLevel()
                 || !level.getFluidState(pos.below()).is(FluidTags.LAVA)
                 || !level.getBlockState(pos.above()).is(Blocks.LAVA)) return false;
@@ -86,7 +86,7 @@ public class TideFishEntity extends AbstractSchoolingFish {
     }
 
     public static <T extends Mob> boolean checkVoidFishSpawnRules(EntityType<T> entityType, ServerLevelAccessor level,
-                                                                   MobSpawnType spawnType, BlockPos pos, RandomSource random) {
+                                                                   EntitySpawnReason spawnType, BlockPos pos, RandomSource random) {
         if (pos.getY() > VoidMedium.VOID.getVoidSurface(level.getLevel())
                 || !level.getBlockState(pos).isAir()) return false;
 

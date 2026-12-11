@@ -3,7 +3,7 @@ package com.li64.tide.registries.items;
 import com.li64.tide.Tide;
 import com.li64.tide.data.player.TidePlayerData;
 import com.li64.tide.network.messages.OpenJournalMsg;
-import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;

@@ -12,12 +12,12 @@ import org.jetbrains.annotations.NotNull;
 import net.minecraft.core.HolderLookup;
 //?} else {
 /*import net.minecraft.core.RegistryAccess;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.inventory.CraftingContainer;
 *///?}
 
 public class FishyNoteRecipe extends CustomRecipe {
-    public FishyNoteRecipe(/*? if <1.21 {*//*ResourceLocation id, *//*?}*/CraftingBookCategory category) {
+    public FishyNoteRecipe(/*? if <1.21 {*//*Identifier id, *//*?}*/CraftingBookCategory category) {
         super(/*? if <1.21 {*//*id, *//*?}*/category);
     }
 

@@ -3,9 +3,9 @@ package com.li64.tide.client.gui.screens.journal.components;
 import com.li64.tide.Tide;
 import com.li64.tide.client.gui.screens.journal.ProfileComponent;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import org.jetbrains.annotations.NotNull;
 
@@ -13,7 +13,7 @@ public class DepthComponent extends BarComponent {
     public static final int MIN_Y = -64; // min build height
     public static final int MAX_Y = 63; // sea level
 
-    private static final ResourceLocation DEPTH_BAR = Tide.resource("textures/gui/journal/depth_bar.png");
+    private static final Identifier DEPTH_BAR = Tide.resource("textures/gui/journal/depth_bar.png");
     private static final Component TITLE = Component.translatable("journal.info.depth.title");
 
     private final float minDepth;
@@ -25,7 +25,7 @@ public class DepthComponent extends BarComponent {
     }
 
     @Override
-    public void render(@NotNull GuiGraphics graphics, Font font, int x, int y, int mouseX, int mouseY, float partialTick) {
+    public void render(@NotNull GuiGraphicsExtractor graphics, Font font, int x, int y, int mouseX, int mouseY, float partialTick) {
         int center = x + ProfileComponent.AREA_WIDTH / 2;
 
         // render temperature bar
