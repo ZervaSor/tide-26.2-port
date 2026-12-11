@@ -38,7 +38,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 public class FishingJournal extends Screen {
-    public static final int TEXT_COLOR = 0xc09473;
+    public static final int TEXT_COLOR = 0xFFC09473;
 
     static final Identifier BACKGROUND = Tide.resource("textures/gui/journal/journal_bg.png");
     static final int BG_WIDTH = 400;

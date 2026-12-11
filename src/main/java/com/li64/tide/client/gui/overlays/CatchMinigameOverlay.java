@@ -140,7 +140,7 @@ public class CatchMinigameOverlay {
                 graphics.text(font,
                         accuracyText.withStyle(accuracyText.getStyle().withColor(textColor)),
                         (graphics.guiWidth() - font.width(accuracyText)) / 2, y - 10,
-                        0xffffff, false);
+                        net.minecraft.util.ARGB.white(alpha), false);
             }
         }
 

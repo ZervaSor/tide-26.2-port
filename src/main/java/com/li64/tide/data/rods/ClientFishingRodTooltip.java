@@ -41,7 +41,7 @@ public record ClientFishingRodTooltip(int slots, BaitContents contents) implemen
     public void extractImage(@NotNull Font font, int x, int y, int w, int h, @NotNull GuiGraphicsExtractor graphics) {
         int gridWidth = this.gridWidth();
 
-        graphics.text(font, MESSAGE, x, y, DyeColor.LIGHT_GRAY.getTextColor());
+        graphics.text(font, MESSAGE, x, y, net.minecraft.util.ARGB.opaque(DyeColor.LIGHT_GRAY.getTextColor()));
 
         for (int i = 0; i < gridWidth; i++) {
             int dspX = x + i * SLOT_SIZE_X + BG_BORDER;

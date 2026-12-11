@@ -45,7 +45,7 @@ public class FishingInfoOverlay {
                     placement.isTop()
                             ? PADDING + (font.lineHeight + LINE_SPACING) * i + 1 + offsetY
                             : graphics.guiHeight() - PADDING - (font.lineHeight + LINE_SPACING) * i - font.lineHeight + 1 - offsetY,
-                    0xffffff
+                    0xFFFFFFFF
             );
             i++;
         }
