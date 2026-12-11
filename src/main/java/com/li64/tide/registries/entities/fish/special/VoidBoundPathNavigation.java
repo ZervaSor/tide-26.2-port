@@ -48,7 +48,7 @@ public class VoidBoundPathNavigation extends PathNavigation {
     }
 
     protected boolean canUpdatePath() {
-        return this.allowBreaching || this.mob.isInWaterOrBubble() || this.mob.isInLava();
+        return this.allowBreaching || this.mob.isInWater() || this.mob.isInLava();
     }
 
     protected @NotNull Vec3 getTempMobPos() {

@@ -354,7 +354,7 @@ public class TideFishingRodItem extends FishingRodItem {
     public void retrieveHook(ItemStack rod, Player player, Level level) {
         TideFishingHook activeHook = HookAccessor.getHook(player);
         if (activeHook != null) {
-            if (!level.isClientSide) {
+            if (!level.isClientSide()) {
                 int durabilityLoss = activeHook.retrieve(rod, (ServerLevel) level, player);
                 /*? if >=1.21 {*/rod.hurtAndBreak(durabilityLoss, player, LivingEntity.getSlotForHand(player.getUsedItemHand()));
                 /*?} else*//*rod.hurtAndBreak(durabilityLoss, player, p -> p.broadcastBreakEvent(player.getUsedItemHand()));*/

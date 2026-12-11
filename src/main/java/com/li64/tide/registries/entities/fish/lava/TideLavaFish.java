@@ -289,7 +289,7 @@ public class TideLavaFish extends LavaAnimal implements Bucketable, FishLengthHo
             entity.saveToBucketTag(filledBucket);
             player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, filledBucket, false));
 
-            if (!entity.level().isClientSide) CriteriaTriggers.FILLED_BUCKET.trigger((ServerPlayer)player, filledBucket);
+            if (!entity.level().isClientSide()) CriteriaTriggers.FILLED_BUCKET.trigger((ServerPlayer)player, filledBucket);
 
             entity.playSound(entity.getPickupSound(), 1.0F, 1.0F);
             entity.discard();

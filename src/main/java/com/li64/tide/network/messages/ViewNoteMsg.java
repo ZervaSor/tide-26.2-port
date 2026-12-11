@@ -12,11 +12,11 @@ public record ViewNoteMsg(ItemStack stack) implements TidePacketPayload {
     @Override public Identifier id() { return ID; }
 
     public ViewNoteMsg(FriendlyByteBuf buf) {
-        this(buf.readJsonWithCodec(ItemStack./*? if >=1.21 {*/SIMPLE_ITEM_CODEC/*?} else {*//*CODEC*//*?}*/));
+        this(ItemStack.STREAM_CODEC.decode((net.minecraft.network.RegistryFriendlyByteBuf) buf));
     }
 
     public static void encode(ViewNoteMsg message, FriendlyByteBuf buf) {
-        buf.writeJsonWithCodec(ItemStack./*? if >=1.21 {*/SIMPLE_ITEM_CODEC/*?} else {*//*CODEC*//*?}*/, message.stack);
+        ItemStack.STREAM_CODEC.encode((net.minecraft.network.RegistryFriendlyByteBuf) buf, message.stack);
     }
 
     public static void handle(ViewNoteMsg message, Player player) {

@@ -75,7 +75,7 @@ public record CrateData(BlockStateProvider blockProvider,
     @Override
     public MutableComponent getTestKey() {
         if (lootTable.isEmpty()) return Component.translatable("commands.fishing.entries.crate.unknown");
-        Identifier tableLocation = lootTable.get()/*? if >=1.21 {*/.location()/*?}*/;
+        Identifier tableLocation = lootTable.get()/*? if >=1.21 {*/.identifier()/*?}*/;
         return Component.translatable("commands.fishing.entries.crate").append(" \"")
                 .append(Component.literal(tableLocation.toString())).append("\"");
     }
@@ -214,7 +214,7 @@ public record CrateData(BlockStateProvider blockProvider,
         }
 
         public void build(SimpleDataOutput<CrateData> output) {
-            this.build(this.lootKey/*? if >=1.21 {*/.location()/*?}*/, output);
+            this.build(this.lootKey/*? if >=1.21 {*/.identifier()/*?}*/, output);
         }
 
         public void build(String path, SimpleDataOutput<CrateData> output) {

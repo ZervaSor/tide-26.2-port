@@ -61,7 +61,7 @@ public abstract class FishModel extends EntityModel<Mob> {
 
     @Override
     public void setupAnim(Mob fish, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-        float multiplier = (fish.isInWaterOrBubble() || fish.isInLava()) ? 1.0F : 1.5F;
+        float multiplier = (fish.isInWater() || fish.isInLava()) ? 1.0F : 1.5F;
         this.swimConfigs.forEach(config -> config.animate(ageInTicks, multiplier, ageInTicks == 0));
     }
 

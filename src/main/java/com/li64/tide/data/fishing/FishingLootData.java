@@ -64,7 +64,7 @@ public record FishingLootData(/*? if >= 1.21 {*/ResourceKey<LootTable> lootTable
     @Override
     public MutableComponent getTestKey() {
         return Component.translatable("commands.fishing.entries.loot_table").append(" \"").append(Component.literal(
-                lootTable/*? if >=1.21 {*/.location()/*?}*/.toString())).append("\"");
+                lootTable/*? if >=1.21 {*/.identifier()/*?}*/.toString())).append("\"");
     }
 
     public static Builder builder() {
@@ -174,7 +174,7 @@ public record FishingLootData(/*? if >= 1.21 {*/ResourceKey<LootTable> lootTable
         }
 
         public void build(SimpleDataOutput<FishingLootData> output) {
-            this.build(this.lootKey/*? if >=1.21 {*/.location()/*?}*/, output);
+            this.build(this.lootKey/*? if >=1.21 {*/.identifier()/*?}*/, output);
         }
 
         public void build(String path, SimpleDataOutput<FishingLootData> output) {

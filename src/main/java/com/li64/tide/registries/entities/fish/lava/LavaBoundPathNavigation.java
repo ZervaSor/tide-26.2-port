@@ -22,7 +22,7 @@ public class LavaBoundPathNavigation extends PathNavigation {
     }
 
     protected boolean canUpdatePath() {
-        return this.allowBreaching || this.mob.isInWaterOrBubble() || mob.isInLava();
+        return this.allowBreaching || this.mob.isInWater() || mob.isInLava();
     }
 
     protected @NotNull Vec3 getTempMobPos() {

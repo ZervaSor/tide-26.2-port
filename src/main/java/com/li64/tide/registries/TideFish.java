@@ -1037,7 +1037,7 @@ public class TideFish {
             .build();
 
     public static final Item SAILFISH = new Builder("sailfish")
-            .item(properties -> new SwordfishItem(Tiers.IRON, 2, -3.0f, properties))
+            .item(properties -> new SwordfishItem(ToolMaterial.IRON, 2, -3.0f, properties))
             .food(TideFoods.BIG_RAW_FISH)
             .cookedItem(TideItems.LARGE_COOKED_FISH)
             .fishData(builder -> builder
@@ -1071,7 +1071,7 @@ public class TideFish {
             .build();
 
     public static final Item SWORDFISH = new Builder("swordfish")
-            .item(properties -> new SwordfishItem(Tiers.IRON, 3, -2.8f, properties))
+            .item(properties -> new SwordfishItem(ToolMaterial.IRON, 3, -2.8f, properties))
             .food(TideFoods.BIG_RAW_FISH)
             .cookedItem(TideItems.LARGE_COOKED_FISH)
             .fishData(builder -> builder
@@ -2658,7 +2658,7 @@ public class TideFish {
             .build();
 
     public static final Item BLAZING_SWORDFISH = new Builder("blazing_swordfish")
-            .item(properties -> new BlazingSwordfishItem(Tiers.IRON, 4, -2.8f, properties))
+            .item(properties -> new BlazingSwordfishItem(ToolMaterial.IRON, 4, -2.8f, properties))
             .food(TideFoods.BIG_FIERY_FISH)
             .fireproof()
             .fishData(builder -> builder
@@ -2772,8 +2772,7 @@ public class TideFish {
             .build();
 
     public static final Item CHORUS_COD = new Builder("chorus_cod")
-            .item(ChorusFruitItem::new)
-            .food(TideFoods.RAW_FISH.withAlwaysEdible())
+            .food(TideFoods.RAW_FISH.withAlwaysEdible().withTeleport())
             .fishData(builder -> builder
                     .size(55.0, 75.0, 110.0)
                     .strength(0.72f)
@@ -3134,7 +3133,7 @@ public class TideFish {
 
         public Item build() {
             ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Tide.resource(id));
-            Item item = factory.apply(properties);
+            Item item = factory.apply(properties.setId(key));
 
             // Saving all of this datagen utility data may take up large portions
             // of memory, so only add these when running in a dev environment
@@ -3153,7 +3152,7 @@ public class TideFish {
             }
 
             if (entityData != null) {
-                String path = key.location().getPath();
+                String path = key.identifier().getPath();
                 ENTITY_DATA.put(path, entityData);
                 createSpawningItems(path, entityData);
             }
@@ -3168,7 +3167,7 @@ public class TideFish {
                     .computeIfAbsent(key, k -> entityData.createEntityBuilder().build(k));
 
             Item egg = TideItems.register(key + "_spawn_egg", properties ->
-                    new SpawnEggItem(type, 0xffffff, 0x000000, properties));
+                    new SpawnEggItem(properties.spawnEgg(type)));
             Item bucket = TideItems.register(key + "_bucket", properties -> entityData.bucketBuilder().apply(type, properties),
                     new Item.Properties().stacksTo(1)/*? if >=1.21 {*/.component(DataComponents.BUCKET_ENTITY_DATA, CustomData.EMPTY)/*?}*/);
 

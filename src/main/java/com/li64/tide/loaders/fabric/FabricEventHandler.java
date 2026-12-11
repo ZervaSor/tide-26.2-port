@@ -12,7 +12,6 @@ import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
-import net.fabricmc.fabric.api.object.builder.v1.trade.TradeOfferHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.npc.villager.VillagerProfession;
@@ -102,7 +101,7 @@ public class FabricEventHandler {
                 );
             }
 
-            if (key == EntityType.ELDER_GUARDIAN.getDefaultLootTable()) {
+            if (EntityType.ELDER_GUARDIAN.getDefaultLootTable().map(k -> k == key).orElse(false)) {
                 tableBuilder.pool(new LootPool.Builder().setRolls(ConstantValue.exactly(1))
                         .add(LootItem.lootTableItem(TideItems.PRISMARINE_FISHING_ROD))
                         .when(LootItemRandomChanceCondition.randomChance(0.5f))
@@ -111,18 +110,11 @@ public class FabricEventHandler {
             }
         });
 
-        TradeOfferHelper.registerVillagerOffers(VillagerProfession.FISHERMAN, 4, (factories) -> {
-            factories.add((entity, random) -> new MerchantOffer(
-                    /*? if >=1.21 {*/new ItemCost(Items.EMERALD, 15),
-                    /*?} else*//*new ItemStack(Items.EMERALD, 15),*/
-                    new ItemStack(TideItems.VILLAGE_FISHING_ROD, 1),
-                    1, 15, 0.05f
-            ));
-        });
+        // 26.2: the Village Fishing Rod trade is data-driven (data/tide/villager_trade)
 
         //? if >=1.21 {
         LootTableEvents.ALL_LOADED.register((resourceManager, registry) ->
-                FishData.VANILLA_FISH_TABLE = registry.get(BuiltInLootTables.FISHING_FISH.location()));
+                FishData.VANILLA_FISH_TABLE = registry.getValue(BuiltInLootTables.FISHING_FISH));
         //?} else {
         /*LootTableEvents.ALL_LOADED.register((resourceManager, lootDataManager) ->
                 FishData.VANILLA_FISH_TABLE = lootDataManager.getLootTable(BuiltInLootTables.FISHING_FISH));

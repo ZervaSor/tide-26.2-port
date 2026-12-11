@@ -4,6 +4,10 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.component.Consumable;
+import net.minecraft.world.item.component.Consumables;
+import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
+import net.minecraft.world.item.consume_effects.TeleportRandomlyConsumeEffect;
 
 import java.util.List;
 
@@ -29,10 +33,14 @@ public class TideFoods {
             ));
 
     public static Item.Properties apply(Item.Properties properties, FoodDefinition def) {
-        return properties.food(def.toProperties());
+        return properties.food(def.toProperties(), def.toConsumable());
     }
 
-    public record FoodDefinition(int nutrition, float saturation, boolean fast, boolean alwaysEdible, List<FoodEffect> effects) {
+    public record FoodDefinition(int nutrition, float saturation, boolean fast, boolean alwaysEdible, List<FoodEffect> effects, boolean teleport) {
+        public FoodDefinition(int nutrition, float saturation, boolean fast, boolean alwaysEdible, List<FoodEffect> effects) {
+            this(nutrition, saturation, fast, alwaysEdible, effects, false);
+        }
+
         public FoodDefinition(int nutrition, float saturation) {
             this(nutrition, saturation, false);
         }
@@ -42,26 +50,33 @@ public class TideFoods {
         }
 
         public FoodDefinition withAlwaysEdible() {
-            return new FoodDefinition(nutrition, saturation, fast, true, effects);
+            return new FoodDefinition(nutrition, saturation, fast, true, effects, teleport);
         }
 
         public FoodDefinition withEffects(List<FoodEffect> effects) {
-            return new FoodDefinition(nutrition, saturation, fast, true, effects);
+            return new FoodDefinition(nutrition, saturation, fast, true, effects, teleport);
+        }
+
+        /** Teleports the eater randomly, like chorus fruit. */
+        public FoodDefinition withTeleport() {
+            return new FoodDefinition(nutrition, saturation, fast, alwaysEdible, effects, true);
         }
 
         public FoodProperties toProperties() {
             FoodProperties.Builder builder = new FoodProperties.Builder()
                     .nutrition(nutrition())
-                    /*? if >=1.21 {*/.saturationModifier(saturation());
-                    /*?} else*//*.saturationMod(saturation());*/
+                    .saturationModifier(saturation());
+            if (alwaysEdible()) builder.alwaysEdible();
+            return builder.build();
+        }
 
-            if (fast()) builder.fast();
-            if (alwaysEdible()) builder/*? if >=1.21 {*/.alwaysEdible()/*?} else {*//*.alwaysEat()*//*?}*/;
-
+        public Consumable toConsumable() {
+            Consumable.Builder builder = Consumables.defaultFood();
+            if (fast()) builder.consumeSeconds(0.8f);
             for (FoodEffect effect : effects()) {
-                builder.effect(effect.effect(), effect.chance());
+                builder.onConsume(new ApplyStatusEffectsConsumeEffect(effect.effect(), effect.chance()));
             }
-
+            if (teleport()) builder.onConsume(new TeleportRandomlyConsumeEffect());
             return builder.build();
         }
     }

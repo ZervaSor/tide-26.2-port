@@ -288,7 +288,7 @@ public class TideFishingHook extends Projectile {
 
         Player player = this.getPlayerOwner();
         if (player == null) this.discard();
-        else if (this.level().isClientSide || this.shouldKeepFishing(player)) {
+        else if (this.level().isClientSide() || this.shouldKeepFishing(player)) {
             if (this.onGround()) {
                 this.life++;
                 if (this.life >= 1200) {
@@ -352,7 +352,7 @@ public class TideFishingHook extends Projectile {
                         if (this.biting) this.setDeltaMovement(this.getDeltaMovement().add(0.0,
                                 -0.1 * (double)this.syncedRandom.nextFloat() * (double)this.syncedRandom.nextFloat(), 0.0));
 
-                        if (!this.level().isClientSide) this.catchingFish(pos);
+                        if (!this.level().isClientSide()) this.catchingFish(pos);
                     }
                     else this.outOfWaterTime = Math.min(20, this.outOfWaterTime + 1);
                 }
@@ -405,7 +405,7 @@ public class TideFishingHook extends Projectile {
     @Override
     protected void onHitEntity(@NotNull EntityHitResult result) {
         super.onHitEntity(result);
-        if (!this.level().isClientSide) {
+        if (!this.level().isClientSide()) {
             if (result.getEntity() == this.getOwner()) this.discard();
             this.setHookedEntity(result.getEntity());
         }
@@ -600,7 +600,7 @@ public class TideFishingHook extends Projectile {
 
     public int retrieve(ItemStack rod, ServerLevel level, Player player) {
         if (player == null || player.fishing == null || !(player instanceof ServerPlayer serverPlayer)) return 0;
-        if (this.level().isClientSide || !shouldKeepFishing(player)) return 0;
+        if (this.level().isClientSide() || !shouldKeepFishing(player)) return 0;
         int i = 0;
         if (this.getHookedIn() != null) {
             this.pullEntity(this.getHookedIn());
@@ -764,7 +764,7 @@ public class TideFishingHook extends Projectile {
     }
 
     public void handleEntityEvent(byte event) {
-        if (event == 31 && this.level().isClientSide && this.hookedIn instanceof Player && ((Player)this.hookedIn).isLocalPlayer()) {
+        if (event == 31 && this.level().isClientSide() && this.hookedIn instanceof Player && ((Player)this.hookedIn).isLocalPlayer()) {
             this.pullEntity(this.hookedIn);
         }
 

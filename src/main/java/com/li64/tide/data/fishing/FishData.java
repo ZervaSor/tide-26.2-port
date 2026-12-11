@@ -274,7 +274,7 @@ public record FishData(/*? if >=1.21 {*/ Holder<Item> fish,
 
         public Builder fish(String namespace, String path) {
             ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Tide.resource(namespace, path));
-            this.fish = Holder.Reference.createStandAlone(BuiltInRegistries.ITEM.holderOwner(), key);
+            this.fish = Holder.Reference.createStandAlone(BuiltInRegistries.ITEM, key);
             return this.journalDescription("journal.description." + namespace + "." + path);
         }
 
@@ -419,7 +419,7 @@ public record FishData(/*? if >=1.21 {*/ Holder<Item> fish,
                 Identifier id = TideUtils.holderId(this.fish);
                 builder.entityType(ResourceKey.create(Registries.ENTITY_TYPE, id));
             }
-            else builder.entityType(BuiltInRegistries.ENTITY_TYPE.get(TideUtils.holderId(this.fish)));
+            else builder.entityType(BuiltInRegistries.ENTITY_TYPE.getValue(TideUtils.holderId(this.fish)));
             modifiers.accept(builder);
             this.display = builder.build();
             return this;
@@ -436,7 +436,7 @@ public record FishData(/*? if >=1.21 {*/ Holder<Item> fish,
         }
 
         public Builder journalAltSprite(int size) {
-            Identifier location = this.fish.unwrap().map(ResourceKey::location, BuiltInRegistries.ITEM::getKey);
+            Identifier location = this.fish.unwrap().map(ResourceKey::identifier, BuiltInRegistries.ITEM::getKey);
             this.profile.altSprite(location.withPath(path -> "textures/item/" + path + "_full.png"), size);
             return this;
         }

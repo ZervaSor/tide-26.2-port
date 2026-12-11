@@ -52,7 +52,7 @@ public class TideBlocks {
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_BLUE)
                     .forceSolidOn()
-                    .noCollission()
+                    .noCollision()
                     .strength(0.2f)
                     .sound(SoundType.WOOD)
                     .ignitedByLava()

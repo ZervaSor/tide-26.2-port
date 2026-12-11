@@ -87,9 +87,9 @@ public class WeatherRadioItem extends BlockItem implements InformationalItem, To
 
     //? if >=1.21.1 {
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
-        super.appendHoverText(stack, context, lines, flag);
-        this.addTooltip(stack, lines::add);
+    public void appendHoverText(ItemStack stack, TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> lines, TooltipFlag flag) {
+        super.appendHoverText(stack, context, display, lines, flag);
+        this.addTooltip(stack, lines::accept);
     }
     //?} else {
     /*@Override

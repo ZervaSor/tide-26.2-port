@@ -2,29 +2,26 @@ package com.li64.tide.data;
 
 import com.li64.tide.registries.items.FishyNoteItem;
 import com.li64.tide.util.TideUtils;
+import com.mojang.serialization.MapCodec;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 
-//? if >= 1.21 {
-import net.minecraft.core.HolderLookup;
-//?} else {
-/*import net.minecraft.core.RegistryAccess;
-import net.minecraft.resources.Identifier;
-import net.minecraft.world.inventory.CraftingContainer;
-*///?}
-
 public class FishyNoteRecipe extends CustomRecipe {
-    public FishyNoteRecipe(/*? if <1.21 {*//*Identifier id, *//*?}*/CraftingBookCategory category) {
-        super(/*? if <1.21 {*//*id, *//*?}*/category);
-    }
+    public static final FishyNoteRecipe INSTANCE = new FishyNoteRecipe();
+    public static final MapCodec<FishyNoteRecipe> MAP_CODEC = MapCodec.unit(INSTANCE);
+    public static final StreamCodec<RegistryFriendlyByteBuf, FishyNoteRecipe> STREAM_CODEC = StreamCodec.unit(INSTANCE);
 
-    private ItemStack getFishToConvert(/*? if >=1.21 {*/CraftingInput/*?} else {*//*CraftingContainer*//*?}*/ input) {
+    public FishyNoteRecipe() {}
+
+    private ItemStack getFishToConvert(CraftingInput input) {
         ItemStack stack1 = null, stack2 = null;
 
-        for (int i = 0; i < /*? if >=1.21 {*/input.size()/*?} else {*//*input.getContainerSize()*//*?}*/; i++) {
+        for (int i = 0; i < input.size(); i++) {
             ItemStack inSlot = input.getItem(i);
             if (inSlot.isEmpty()) continue;
             if (stack1 == null) stack1 = inSlot;
@@ -44,25 +41,19 @@ public class FishyNoteRecipe extends CustomRecipe {
     }
 
     @Override
-    public boolean matches(/*? if >=1.21 {*/CraftingInput/*?} else {*//*CraftingContainer*//*?}*/ input, Level level) {
+    public boolean matches(CraftingInput input, Level level) {
         return getFishToConvert(input) != null;
     }
 
     @Override
-    public @NotNull ItemStack assemble(/*? if >=1.21 {*/CraftingInput input, HolderLookup.Provider registries
-                                       /*?} else {*//*CraftingContainer input, RegistryAccess registries*//*?}*/) {
+    public @NotNull ItemStack assemble(CraftingInput input) {
         ItemStack fish = getFishToConvert(input);
         if (fish == null || fish.isEmpty()) return ItemStack.EMPTY;
         return FishyNoteItem.create(new ItemStack(fish.getItem()));
     }
 
     @Override
-    public boolean canCraftInDimensions(int width, int height) {
-        return width * height > 2;
-    }
-
-    @Override
-    public @NotNull RecipeSerializer<?> getSerializer() {
+    public @NotNull RecipeSerializer<FishyNoteRecipe> getSerializer() {
         return TideRecipeSerializers.FISHY_NOTE_RECIPE;
     }
 }

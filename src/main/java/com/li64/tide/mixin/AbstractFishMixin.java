@@ -3,6 +3,8 @@ package com.li64.tide.mixin;
 import com.li64.tide.data.FishLengthHolder;
 import com.li64.tide.data.fishing.FishData;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.animal.fish.AbstractFish;
 import net.minecraft.world.item.ItemStack;
@@ -22,17 +24,18 @@ public abstract class AbstractFishMixin implements FishLengthHolder {
     @Unique public double tide$length = 0.0;
 
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
-    private void readAdditionalSaveData(CompoundTag tag, CallbackInfo ci) {
+    private void readAdditionalSaveData(ValueInput input, CallbackInfo ci) {
         FishData data = FishData.get((Entity)(Object)this).orElse(null);
         if (data == null) return;
 
-        this.tide$length = tag.contains(tide$LENGTH_KEY) ? tag.getDouble(tide$LENGTH_KEY) : this.tide$getLength();
+        this.tide$length = input.getDoubleOr(tide$LENGTH_KEY, 0.0);
+        if (this.tide$length == 0.0) this.tide$length = this.tide$getLength();
     }
 
     @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
-    private void addAdditionalSaveData(CompoundTag compound, CallbackInfo ci) {
+    private void addAdditionalSaveData(ValueOutput output, CallbackInfo ci) {
         if (FishData.get((Entity)(Object)this).isEmpty()) return;
-        compound.putDouble(tide$LENGTH_KEY, this.tide$getLength());
+        output.putDouble(tide$LENGTH_KEY, this.tide$getLength());
     }
 
     @Inject(method = "saveToBucketTag", at = @At("TAIL"))
@@ -52,7 +55,7 @@ public abstract class AbstractFishMixin implements FishLengthHolder {
         FishData data = FishData.get((Entity)(Object)this).orElse(null);
         if (data == null) return;
 
-        this.tide$length = tag.contains(tide$LENGTH_KEY) ? tag.getDouble(tide$LENGTH_KEY) : this.tide$getLength();
+        this.tide$length = tag.getDouble(tide$LENGTH_KEY).orElseGet(this::tide$getLength);
     }
 
     @Unique

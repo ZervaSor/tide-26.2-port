@@ -141,6 +141,6 @@ public class LootCrateBlockEntity extends RandomizableContainerBlockEntity {
         double d0 = (double)this.worldPosition.getX() + 0.5;
         double d1 = (double)this.worldPosition.getY() + 1.0;
         double d2 = (double)this.worldPosition.getZ() + 0.5;
-        this.level.playSound(null, d0, d1, d2, soundEvent, SoundSource.BLOCKS, 0.5F, this.level.random.nextFloat() * 0.1F + 0.9F);
+        this.level.playSound(null, d0, d1, d2, soundEvent, SoundSource.BLOCKS, 0.5F, this.level.getRandom().nextFloat() * 0.1F + 0.9F);
     }
 }

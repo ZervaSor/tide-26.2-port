@@ -12,25 +12,19 @@ import com.li64.tide.registries.entities.TideSpawnConfigs;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
-import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
+import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
-import net.fabricmc.fabric.api.registry.FuelRegistry;
-import net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener;
-import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
+import net.fabricmc.fabric.api.registry.FuelValueEvents;
+import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
-import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.level.levelgen.Heightmap;
-import org.jetbrains.annotations.NotNull;
 
 /*? if >=1.21*/import com.li64.tide.data.item.TideDataComponents;
 
-import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.Executor;
 
 public class FabricEntrypoint implements ModInitializer {
     @Override
@@ -54,30 +48,20 @@ public class FabricEntrypoint implements ModInitializer {
         /*? if >=1.21*/TideDataComponents.init();
 
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, Tide.resource("tide"),
-                TideItems.getCreativeTab(FabricItemGroup.builder()).build());
+                TideItems.getCreativeTab(FabricCreativeModeTab.builder()).build());
 
         TideEntityAttributes.REGISTRY.forEach(FabricEntrypoint::registerAttributes);
 
-        FuelRegistry.INSTANCE.add(TideItems.WOODEN_CRATE, 300);
-        FuelRegistry.INSTANCE.add(TideItems.ANGLING_TABLE, 300);
-        FuelRegistry.INSTANCE.add(TideItems.FISH_DISPLAY, 300);
-        FuelRegistry.INSTANCE.add(TideItems.FISHY_NOTE, 200);
-        FuelRegistry.INSTANCE.add(TideFish.INFERNO_GUPPY, 3200);
+        FuelValueEvents.BUILD.register((builder, context) -> {
+            builder.add(TideItems.WOODEN_CRATE, 300);
+            builder.add(TideItems.ANGLING_TABLE, 300);
+            builder.add(TideItems.FISH_DISPLAY, 300);
+            builder.add(TideItems.FISHY_NOTE, 200);
+            builder.add(TideFish.INFERNO_GUPPY, 3200);
+        });
 
-        TideData.onRegisterReloadListeners((id, listener) -> ResourceManagerHelper.get(PackType.SERVER_DATA)
-            .registerReloadListener(new IdentifiableResourceReloadListener() {
-                @Override
-                public Identifier getFabricId() {
-                    return id;
-                }
-
-                @Override
-                public @NotNull CompletableFuture<Void> reload(PreparationBarrier synchronizer, ResourceManager manager,
-                                                               ProfilerFiller prepareProfiler, ProfilerFiller applyProfiler,
-                                                               Executor prepareExecutor, Executor applyExecutor) {
-                    return listener.reload(synchronizer, manager, prepareProfiler, applyProfiler, prepareExecutor, applyExecutor);
-                }
-            }));
+        TideData.onRegisterReloadListeners((id, listener) ->
+                ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(id, listener));
 
         TideSpawnConfigs.onRegisterSpawnConfigs(config -> {
             BiomeModifications.addSpawn(
