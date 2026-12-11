@@ -1,0 +1,53 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+base { archivesName = 'tide-fabric' }
+
+repositories {
+	maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
+	maven { url = 'https://maven.shedaniel.me/' }
+	maven { url = 'https://maven.terraformersmc.com/releases/' }
+}
+
+loom {
+	accessWidenerPath = file('src/main/resources/tide.accesswidener')
+	runs {
+		datagen {
+			client()
+			name = 'Data Generation'
+			runDir = 'build/datagen'
+			vmArg '-Dfabric-api.datagen'
+			vmArg "-Dfabric-api.datagen.output-dir=${file('src/generated/resources')}"
+			vmArg '-Dfabric-api.datagen.modid=tide'
+		}
+	}
+}
+
+sourceSets.main.resources.srcDir 'src/generated/resources'
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	implementation("maven.modrinth:cloth-config:${project.cloth_config_version}") { exclude group: 'net.fabricmc.fabric-api' }
+	implementation "maven.modrinth:modmenu:${project.modmenu_version}"
+}
+
+processResources {
+	def version = project.version
+	inputs.property 'version', version
+	filesMatching('fabric.mod.json') { expand 'version': version }
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+	it.options.encoding = 'UTF-8'
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar { from('LICENSE.txt') }
