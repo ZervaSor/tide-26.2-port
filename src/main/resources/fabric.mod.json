@@ -7,7 +7,8 @@
   "description": "UNOFFICIAL Fabric port of Tide 2 to Minecraft 26.2. Not affiliated with or endorsed by the Tide 2 team; please report issues to this port, not to them. Tide 2 is made by Lightning64 and licensed under MPL-2.0.",
   "contact": {
     "homepage": "https://modrinth.com/mod/tide-26-2-port",
-    "issues": "https://modrinth.com/mod/tide-26-2-port"
+    "sources": "https://github.com/ZervaSor/tide-26.2-port",
+    "issues": "https://github.com/ZervaSor/tide-26.2-port/issues"
   },
   "authors": ["Lightning64"],
   "license": "MPL-2.0",

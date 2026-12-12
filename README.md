@@ -1,7 +1,7 @@
 # Tide 2: Unofficial 26.2 Port (Fabric)
 
 > **This is an unofficial port. It is not affiliated with, made by, or endorsed by the Tide 2 team.**
-> Tide 2 is created by **Lightning64**. Please don't report problems with this port to the Tide 2 team.
+> Tide 2 is created by **Lightning64**. Please don't report problems with this port to the Tide 2 team; use this repository's Issues instead.
 > Official Tide 2: https://modrinth.com/mod/tide · https://github.com/Lightning-64/Tide-2
 
 This repository contains the complete source code of a Fabric port of Tide 2 (version 2.1.1, Fabric 1.21.1)
@@ -17,6 +17,9 @@ which Tide 2 is released under.
 - Mod name, description, icon and links marked as an unofficial port
 
 The full history of changes is in this repository's commit log; the first commit is the imported Tide 2 source.
+
+## Download
+https://modrinth.com/mod/tide-26-2-port
 
 ## Requirements
 Minecraft 26.2, Fabric Loader 0.19.5+, Fabric API 0.158.0+, Cloth Config. Mod Menu is optional.
