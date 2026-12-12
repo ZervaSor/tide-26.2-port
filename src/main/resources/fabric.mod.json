@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "id": "tide",
-  "name": "Tide",
+  "name": "Tide 2 (Unofficial 26.2 Port)",
   "version": "${version}",
   "icon": "tide.png",
-  "description": "Expands the fishing system and adds 100+ new fish. Unofficial Fabric 26.2 port of Tide 2 by Lightning64.",
+  "description": "UNOFFICIAL Fabric port of Tide 2 to Minecraft 26.2. Not affiliated with or endorsed by the Tide 2 team; please report issues to this port, not to them. Tide 2 is made by Lightning64 and licensed under MPL-2.0.",
   "contact": {
-    "homepage": "https://www.curseforge.com/minecraft/mc-mods/tide",
-    "sources": "https://github.com/Lightning-64/Tide-2"
+    "homepage": "https://modrinth.com/mod/tide-26-2-port",
+    "issues": "https://modrinth.com/mod/tide-26-2-port"
   },
   "authors": ["Lightning64"],
   "license": "MPL-2.0",
